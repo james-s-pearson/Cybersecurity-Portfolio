@@ -45,7 +45,7 @@ used.
   [verify on Credly](https://www.credly.com/badges/f65e632b-0d78-4aa1-b1f5-122cacaba289/public_url),
   [certificate (PDF)](certifications/PMP-Certificate.pdf)
 - **Certified ScrumMaster (CSM)**, Scrum Alliance, issued December 2024,
-  active through December 2026:
+  renewed November 2026, active through December 2028:
   [verify on Scrum Alliance](https://certification.scrumalliance.org/accounts/1711812-james-pearson/certifications/2025616-csm),
   [certificate (PDF)](certifications/CSM-Certificate.pdf)
 
