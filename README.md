@@ -63,13 +63,13 @@ used.
 
 ## TryHackMe
 
-I build hands-on security skills on TryHackMe. Figures as of October 15, 2026.
+I build hands-on security skills on TryHackMe. Figures as of December 15, 2026.
 
 - Profile: [tryhackme.com/p/JamesPearson](https://tryhackme.com/p/JamesPearson)
-- Global ranking: top 2%
+- Global ranking: top 2% of over 9 million learners
 - Rooms completed: 121
 - Badges earned: 24
-- Activity: 1,830 events in the last year
+- Activity: 1,857 events in the last year
 - Learning paths completed (certificates of completion):
   - [Cyber Security 101 (THM-N520VATOUS)](https://tryhackme-certificates.s3-eu-west-1.amazonaws.com/THM-N520VATOUS.pdf),
     August 14, 2026, 45 h 23 min
@@ -79,7 +79,8 @@ I build hands-on security skills on TryHackMe. Figures as of October 15, 2026.
 ## Projects
 
 Projects are added here as I start them, and each is built in the open: the
-commit history shows the work as it happens.
+commit history, here or in the project's own repository, shows the work as it
+happens.
 
 - **[Foundations](foundations/)**: how I learned Python for security. My
   thirteen Python exercises, the write-ups of the coding environment I built
