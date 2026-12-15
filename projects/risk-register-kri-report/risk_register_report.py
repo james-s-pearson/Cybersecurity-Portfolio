@@ -29,7 +29,28 @@
 
 import csv
 
+valid_risks = []
+bad_rows = []
+
+def is_approved_value(text):
+    try:
+        score = int(text)
+        return 1 <= score <=5
+    except ValueError:
+        return False
+
 with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
     for risk in reader:
-        print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']}")
+        if is_approved_value(risk['likelihood']) and is_approved_value(risk['impact']):
+            valid_risks.append(risk)
+        else:
+            bad_rows.append(risk)
+
+print("\nValid Risks:")
+for risk in valid_risks:
+    print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']}")
+
+print("\nBad Rows:")
+for risk in bad_rows:
+    print(f"{risk['risk_id']}: likelihood and impact must be whole numbers 1-5 (got '{risk['likelihood']}', '{risk['impact']}')")
