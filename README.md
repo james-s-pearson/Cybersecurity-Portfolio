@@ -51,7 +51,7 @@ used.
 
 ### In progress
 
-- **CompTIA Security+ (SY0-701):** target December 2026.
+- **CompTIA Security+ (SY0-701):** target January 2027.
 
 ### Course badges
 
@@ -97,6 +97,9 @@ happens.
   Obsidian plugin for code highlighting with security features, and Neon
   Alley, an Obsidian theme. Both are listed in Obsidian's community
   directory. An AI assistant generated the code, and I tested every version.
+- **[Risk register and KRI report](projects/risk-register-kri-report/)** (in
+  progress): a Python command-line tool that scores and ranks risks, flags
+  overdue reviews, reports key risk indicators and charts the results.
 
 ## Roadmap
 
@@ -109,13 +112,11 @@ order, as time allows.
    learned), plus a customer success plan from the vendor's side.
 2. **Control evidence tracker (Python):** a status report on security
    controls, using NIST CSF 2.0 style IDs.
-3. **Risk register and KRI report (Python):** risk scoring, ranking, overdue
-   reviews and key risk indicators.
-4. **Vulnerability SLA report (Python):** remediation deadlines by severity
+3. **Vulnerability SLA report (Python):** remediation deadlines by severity
    and a "fix first" list.
-5. **Password policy and breach check (Python, web API):** NIST SP 800-63B
+4. **Password policy and breach check (Python, web API):** NIST SP 800-63B
    rules and a privacy-preserving breach lookup.
-6. **Failed-login detector (Python):** brute-force detection mapped to MITRE
+5. **Failed-login detector (Python):** brute-force detection mapped to MITRE
    ATT&CK T1110.
 
 Alongside these:

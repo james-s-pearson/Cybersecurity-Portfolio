@@ -1,0 +1,41 @@
+Expected results for risk_register_sample.csv
+Report date: 2026-10-15  (use this date, not today's, when comparing)
+(work these out by hand before looking)
+
+Scoring rule for this sample: score = likelihood x impact (each 1-5).
+Bands: 1-4 Low, 5-9 Medium, 10-16 High, 20-25 Critical.
+
+Ranked risks (highest score first; ties in risk ID order):
+  R-11  score 25  Critical  Business email compromise payment fraud
+  R-04  score 20  Critical  Unpatched internet-facing systems
+  R-01  score 16  High      Phishing leads to credential theft
+  R-02  score 15  High      Ransomware on file servers
+  R-03  score 12  High      Third-party vendor data breach
+  R-07  score 12  High      Cloud storage misconfiguration
+  R-10  score 12  High      Key person dependency in security team
+  R-09  score 10  High      Regulatory fine for late breach notice
+  R-05  score  9  Medium    Lost or stolen laptop
+  R-06  score  8  Medium    Insider misuse of access
+  R-08  score  4  Low       Data center power outage
+  R-14  score  4  Low       Website defacement
+
+Count by band (this is what the chart should show):
+  Critical 2
+  High     6
+  Medium   2
+  Low      2
+
+Reviews overdue (last_reviewed + review_every_days is before the report date):
+  R-06  review was due 2026-08-28  (48 days overdue)
+  R-09  review was due 2026-09-28  (17 days overdue)
+  R-01  review was due 2026-09-29  (16 days overdue)
+  R-03  review was due 2026-10-12  (3 days overdue)
+
+Key risk indicators (KRIs):
+  High or Critical risks:         8 of 12
+  Risks with an overdue review:   4 of 12 (33%)
+  Risks with no owner:            1 (R-07)
+
+Rows with data problems (reported, then left out):
+  R-12: likelihood and impact must be whole numbers 1-5 (got '6', '3')
+  R-13: likelihood and impact must be whole numbers 1-5 (got '3', '')

@@ -1,0 +1,15 @@
+# Notes: Risk Register and KRI Report
+
+## Decisions I made
+
+- December 15, 2026: add a legend for what each likelihood and impact score (1
+  to 5) means.
+- December 15, 2026: record a risk threshold in the README at stage 3 (for
+  example, "High and above needs a treatment plan and an owner"), without code.
+  After stage 5, add a check that flags risks at or above the threshold with no
+  owner or no treatment, if time allows.
+- December 15, 2026: decide on quantitative scoring (ALE) after the core stages
+  and the threshold check. Fallback if there is no time: one line in the
+  write-up on how the register could be made quantitative.
+- December 15, 2026: the legend and the threshold line are drafted together at
+  stage 3, so the wording is chosen once.
