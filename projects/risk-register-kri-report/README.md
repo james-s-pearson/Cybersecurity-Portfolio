@@ -77,7 +77,7 @@ one has no owner.
 
 ## Stages
 
-- [ ] 1. Read the register and print each risk.
+- [x] 1. Read the register and print each risk.
 - [ ] 2. Validate likelihood and impact; report bad rows.
 - [ ] 3. Score, band and rank the risks.
 - [ ] 4. Flag overdue reviews.

@@ -27,3 +27,9 @@
 #                            My Code
 #########################################################################
 
+import csv
+
+with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for risk in reader:
+        print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']}")
