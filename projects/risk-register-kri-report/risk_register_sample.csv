@@ -12,4 +12,4 @@ R-10,Key person dependency in security team,People,4,3,Ana Ruiz,Mitigate,2026-10
 R-11,Business email compromise payment fraud,Technology,5,5,Erin Moss,Mitigate,2026-10-05,30
 R-12,Legacy application past end of support,Technology,6,3,Dev Patel,Mitigate,2026-09-01,90
 R-13,Unapproved cloud apps (shadow IT),Third party,3,,Ben Cho,Mitigate,2026-08-20,90
-R-14,Website defacement,Technology,2,2,Dev Patel,Accept,2026-02-01,365
+R-14,Website defacement,Technology,2,4,Dev Patel,Accept,2026-02-01,365

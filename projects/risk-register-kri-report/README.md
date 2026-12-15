@@ -44,6 +44,40 @@ Topics this project builds, using the SY0-701 domain names:
 This is a decision, not a law. I can change it later and record why in the
 notes.
 
+## What the scores mean
+
+**Likelihood: how often could this happen?**
+
+- **5, Almost certain:** more than once a year
+- **4, Likely:** about once a year
+- **3, Possible:** less than once a year, but at least once every 3 years
+- **2, Unlikely:** less than once every 3 years, but at least once every 5
+- **1, Rare:** less than once every 5 years
+
+**Impact: how much harm would it do?** Use the highest level that any one of
+these harms reaches.
+
+- **5, Severe:** key operations down for more than a week; mass exposure or
+  permanent loss of regulated data; very large losses or fines; lasting loss
+  of public or customer trust
+- **4, Major:** key operations down for 1 to 7 days; sensitive data exposed;
+  large unplanned costs or formal action by a regulator; widespread negative
+  attention
+- **3, Moderate:** key operations disrupted for less than a day; limited
+  exposure of internal data; costs that strain a budget, or a reportable
+  issue; customer complaints or local attention
+- **2, Minor:** brief, local slowdown; only non-sensitive data affected; small
+  costs and no legal exposure; a few people notice
+- **1, Negligible:** no noticeable effect on operations, data, costs,
+  compliance or reputation
+
+## Risk threshold
+
+Any risk rated High or Critical needs a named owner and a treatment plan. A
+lower-rated risk can be raised to this level when its score misses something
+important, such as harm to reputation. A risk at this level can be accepted
+only if the owner approves it and records the reason.
+
 ## Skills practiced
 
 - A scoring function and banding logic

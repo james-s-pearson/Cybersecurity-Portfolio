@@ -16,14 +16,14 @@ Ranked risks (highest score first; ties in risk ID order):
   R-09  score 10  High      Regulatory fine for late breach notice
   R-05  score  9  Medium    Lost or stolen laptop
   R-06  score  8  Medium    Insider misuse of access
+  R-14  score  8  Medium    Website defacement
   R-08  score  4  Low       Data center power outage
-  R-14  score  4  Low       Website defacement
 
 Count by band (this is what the chart should show):
   Critical 2
   High     6
-  Medium   2
-  Low      2
+  Medium   3
+  Low      1
 
 Reviews overdue (last_reviewed + review_every_days is before the report date):
   R-06  review was due 2026-08-28  (48 days overdue)

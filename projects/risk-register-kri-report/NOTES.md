@@ -13,3 +13,7 @@
   write-up on how the register could be made quantitative.
 - December 15, 2026: the legend and the threshold line are drafted together at
   stage 3, so the wording is chosen once.
+- December 15, 2026: count harm to reputation in the impact scale, and let a
+  lower-scored risk be raised above the threshold. An offensive or misleading
+  website defacement can do serious harm to a brand, so I raised the impact of
+  R-14 from 2 to 4 in the sample data and updated the expected results.
