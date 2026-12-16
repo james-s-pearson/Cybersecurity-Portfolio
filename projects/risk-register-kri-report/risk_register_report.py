@@ -28,6 +28,7 @@
 #########################################################################
 
 import csv
+from datetime import date, timedelta
 
 
 def is_approved_value(text):
@@ -50,6 +51,10 @@ def risk_category(value):
 def get_score(risk):
     return risk['score']
 
+def get_duedate(risk):
+    return risk["review_due"]
+
+REPORT_DATE = date.fromisoformat("2026-10-15")
 valid_risks = []
 bad_rows = []
 
@@ -63,12 +68,19 @@ with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
 
 for risk in valid_risks:
     risk["score"] = int(risk['likelihood']) * int(risk['impact'])
-
-ranked_risks = sorted(valid_risks, key=get_score, reverse=True)
+    risk["review_due"] = date.fromisoformat(risk["last_reviewed"]) + timedelta(days=int(risk["review_every_days"]))
 
 print("\nValid Risks:")
+ranked_risks = sorted(valid_risks, key=get_score, reverse=True)
 for risk in ranked_risks:
     print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']} - score: {risk['score']} - {risk_category(risk['score'])}")
+
+print("\nOverdue Review")
+ranked_dates = sorted(valid_risks, key=get_duedate, reverse=False)
+for risk in ranked_dates:
+    if risk['review_due'] < REPORT_DATE:
+        days_late = (REPORT_DATE - risk['review_due']).days
+        print(f"{risk['risk_id']} - review was due {risk['review_due']} ({days_late} days overdue)")
 
 print("\nBad Rows:")
 for risk in bad_rows:
