@@ -120,7 +120,7 @@ one has no owner.
 - [x] 3. Score, band and rank the risks.
 - [x] 4. Flag overdue reviews.
 - [x] 5. Calculate the KRIs.
-- [ ] 6. Draw the chart of risks by band.
+- [x] 6. Draw the chart of risks by band.
 - [ ] 7. Add `pytest` tests for scoring and banding.
 
 **Done when:** the ranking, overdue list and KRIs match `expected_output.txt`,

@@ -27,6 +27,7 @@
 #                            My Code
 #########################################################################
 
+import matplotlib.pyplot as plt
 import csv
 from datetime import date, timedelta
 
@@ -98,7 +99,16 @@ for risk in valid_risks:
     if risk["owner"] == "":
         no_name.append(risk["risk_id"])
 print(f"Risks with no owner: {len(no_name)} ({', '.join(no_name)})")
+risk_bands = {"Low": 0, "Medium": 0, "High": 0, "Critical": 0}
+for risk in valid_risks:
+    band = risk_category(risk['score'])
+    risk_bands[band] += 1
 
 print("\nBad Rows:")
 for risk in bad_rows:
     print(f"{risk['risk_id']}: likelihood and impact must be whole numbers 1-5 (got '{risk['likelihood']}', '{risk['impact']}')")
+plt.bar(list(risk_bands.keys()), list(risk_bands.values()))
+plt.title("Number of Risks by Band")
+plt.xlabel("Risk band")
+plt.ylabel("Number of risks")
+plt.show()
