@@ -6,6 +6,10 @@ A command-line tool that reads a risk register, scores and ranks each risk,
 flags overdue reviews, calculates key risk indicators (KRIs) and draws a chart
 of the results.
 
+**See the code:** [risk_register_report.py](risk_register_report.py#L27). I
+wrote it myself, one stage at a time, and the [stages](#stages) below show what
+is done so far.
+
 ## Why this project
 
 Risk registers, risk scoring and KRI reporting are standard parts of GRC job
