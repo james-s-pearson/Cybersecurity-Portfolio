@@ -117,7 +117,7 @@ one has no owner.
 
 - [x] 1. Read the register and print each risk.
 - [x] 2. Validate likelihood and impact; report bad rows.
-- [ ] 3. Score, band and rank the risks.
+- [x] 3. Score, band and rank the risks.
 - [ ] 4. Flag overdue reviews.
 - [ ] 5. Calculate the KRIs.
 - [ ] 6. Draw the chart of risks by band.

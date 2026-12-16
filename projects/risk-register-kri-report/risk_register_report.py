@@ -29,8 +29,6 @@
 
 import csv
 
-valid_risks = []
-bad_rows = []
 
 def is_approved_value(text):
     try:
@@ -38,6 +36,22 @@ def is_approved_value(text):
         return 1 <= score <=5
     except ValueError:
         return False
+
+def risk_category(value):
+    if value <= 4:
+        return "Low"
+    elif value <= 9:
+        return "Medium"
+    elif value <=16:
+        return "High"
+    else:
+        return "Critical"
+
+def get_score(risk):
+    return risk['score']
+
+valid_risks = []
+bad_rows = []
 
 with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
@@ -47,9 +61,14 @@ with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
         else:
             bad_rows.append(risk)
 
-print("\nValid Risks:")
 for risk in valid_risks:
-    print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']}")
+    risk["score"] = int(risk['likelihood']) * int(risk['impact'])
+
+ranked_risks = sorted(valid_risks, key=get_score, reverse=True)
+
+print("\nValid Risks:")
+for risk in ranked_risks:
+    print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']} - score: {risk['score']} - {risk_category(risk['score'])}")
 
 print("\nBad Rows:")
 for risk in bad_rows:
