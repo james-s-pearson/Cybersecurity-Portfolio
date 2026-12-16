@@ -119,7 +119,7 @@ one has no owner.
 - [x] 2. Validate likelihood and impact; report bad rows.
 - [x] 3. Score, band and rank the risks.
 - [x] 4. Flag overdue reviews.
-- [ ] 5. Calculate the KRIs.
+- [x] 5. Calculate the KRIs.
 - [ ] 6. Draw the chart of risks by band.
 - [ ] 7. Add `pytest` tests for scoring and banding.
 

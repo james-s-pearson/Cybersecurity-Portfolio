@@ -57,6 +57,7 @@ def get_duedate(risk):
 REPORT_DATE = date.fromisoformat("2026-10-15")
 valid_risks = []
 bad_rows = []
+no_name = []
 
 with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
     reader = csv.DictReader(file)
@@ -75,12 +76,28 @@ ranked_risks = sorted(valid_risks, key=get_score, reverse=True)
 for risk in ranked_risks:
     print(f"{risk['risk_id']} - {risk['title']} - likelihood: {risk['likelihood']} - impact: {risk['impact']} - {risk['owner']} - score: {risk['score']} - {risk_category(risk['score'])}")
 
-print("\nOverdue Review")
+print("\nOverdue Review:")
 ranked_dates = sorted(valid_risks, key=get_duedate, reverse=False)
 for risk in ranked_dates:
     if risk['review_due'] < REPORT_DATE:
         days_late = (REPORT_DATE - risk['review_due']).days
         print(f"{risk['risk_id']} - review was due {risk['review_due']} ({days_late} days overdue)")
+
+print("\nKey Risk Indicators:")
+high_or_critical = 0
+for risk in valid_risks:
+    if risk['score'] >= 10:
+        high_or_critical += 1
+print(f"High or Critical: {high_or_critical} of {len(valid_risks)}")
+overdue_review = 0
+for risk in valid_risks:
+    if risk['review_due'] < REPORT_DATE:
+        overdue_review += 1
+print(f"Overdue reviews: {overdue_review} of {len(valid_risks)} ({overdue_review / len(valid_risks):.0%})")
+for risk in valid_risks:
+    if risk["owner"] == "":
+        no_name.append(risk["risk_id"])
+print(f"Risks with no owner: {len(no_name)} ({', '.join(no_name)})")
 
 print("\nBad Rows:")
 for risk in bad_rows:
