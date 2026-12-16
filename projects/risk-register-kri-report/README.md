@@ -1,14 +1,14 @@
 # Risk Register and KRI Report
 
-> **Status:** in progress
+> **Status:** working; automated tests are planned next
 
 A command-line tool that reads a risk register, scores and ranks each risk,
 flags overdue reviews, calculates key risk indicators (KRIs) and draws a chart
 of the results.
 
 **See the code:** [risk_register_report.py](risk_register_report.py#L27). I
-wrote it myself, one stage at a time, and the [stages](#stages) below show what
-is done so far.
+wrote it one stage at a time, with an AI assistant as my tutor. The
+[stages](#stages) below show what is done so far.
 
 ## Why this project
 
@@ -29,7 +29,7 @@ Topics this project builds, using the SY0-701 domain names:
   assessment, risk registers, key risk indicators, risk owners, risk
   appetite, and risk treatment (accept, transfer, avoid, mitigate).
 
-## What it will do
+## What it does
 
 - Read `risk_register_sample.csv`.
 - Score each risk as likelihood x impact, and assign a band.
@@ -89,20 +89,36 @@ only if the owner approves it and records the reason.
 - Dates with `timedelta`
 - Charts with `matplotlib`
 - Validating numbers in a range
-- `pytest`
 
 ## Requirements
 
 - Python 3.13
 - `matplotlib`
-- `pytest` for the tests
 
 ## Usage
 
-None yet. The planned command:
+Run it from this folder:
 
 ```sh
-python3 risk_register_report.py risk_register_sample.csv
+python3 risk_register_report.py
+```
+
+It prints the ranked risks, the overdue reviews, the KRIs and any rows with bad
+data, then opens the chart in a window. Close the window to end the program.
+
+Part of the output:
+
+```text
+Overdue Review:
+R-06 - review was due 2026-08-28 (48 days overdue)
+R-09 - review was due 2026-09-28 (17 days overdue)
+R-01 - review was due 2026-09-29 (16 days overdue)
+R-03 - review was due 2026-10-12 (3 days overdue)
+
+Key Risk Indicators:
+High or Critical: 8 of 12
+Overdue reviews: 4 of 12 (33%)
+Risks with no owner: 1 (R-07)
 ```
 
 ## Sample data
