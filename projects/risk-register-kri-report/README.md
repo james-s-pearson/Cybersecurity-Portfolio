@@ -8,7 +8,7 @@ of the results.
 
 **See the code:** [risk_register_report.py](risk_register_report.py#L27). I
 wrote it one stage at a time, with an AI assistant as my tutor. The
-[stages](#stages) below show what is done so far.
+[stages](#stages) below show how it was built.
 
 ## Why this project
 
@@ -201,7 +201,7 @@ python3 -m pytest
 one has no owner.
 
 `expected_output.txt` has the correct answers for a report date of
-**2026-10-15**. Work them out by hand first.
+**2026-10-15**.
 
 ## Stages
 
