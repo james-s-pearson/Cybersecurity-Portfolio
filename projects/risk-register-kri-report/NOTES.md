@@ -17,3 +17,6 @@
   lower-scored risk be raised above the threshold. An offensive or misleading
   website defacement can do serious harm to a brand, so I raised the impact of
   R-14 from 2 to 4 in the sample data and updated the expected results.
+- December 16, 2026: leave quantitative scoring (ALE) out of the code and
+  explain it in the README instead. Most risk registers use ratings, and the
+  sample data has no costs to work from.

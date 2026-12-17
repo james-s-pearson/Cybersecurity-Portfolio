@@ -82,6 +82,12 @@ lower-rated risk can be raised to this level when its score misses something
 important, such as harm to reputation. A risk at this level can be accepted
 only if the owner approves it and records the reason.
 
+## Making it quantitative
+
+This register uses ratings from 1 to 5. To make it quantitative, I would add
+the cost of one incident and the expected number of incidents per year, then
+multiply them to get the annualized loss expectancy (ALE).
+
 ## Skills practiced
 
 - A scoring function and banding logic
