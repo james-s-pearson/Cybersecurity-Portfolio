@@ -31,7 +31,18 @@ Reviews overdue (last_reviewed + review_every_days is before the report date):
   R-01  review was due 2026-09-29  (16 days overdue)
   R-03  review was due 2026-10-12  (3 days overdue)
 
-Key risk indicators (KRIs):
+KRIs at or above their threshold (act now), highest score first:
+  R-04  Critical patches more than 14 days late: 1 -> 3 (threshold 1, rising)
+  R-01  Staff who click in phishing tests (%): 4 -> 7 (threshold 5, rising)
+  R-03  Critical vendors with an overdue security review: 1 -> 1 (threshold 1, steady)
+  R-07  Storage buckets open to the public: 3 -> 2 (threshold 1, falling)
+  R-10  Critical tasks only one person can do: 4 -> 4 (threshold 2, steady)
+
+KRIs rising but still below their threshold (watch), highest score first:
+  R-02  Days since the last successful backup restore test: 30 -> 45 (threshold 90, rising)
+  R-09  Hours to notify in the latest breach drill: 48 -> 60 (threshold 72, rising)
+
+Register summary:
   High or Critical risks:         8 of 12
   Risks with an overdue review:   4 of 12 (33%)
   Risks with no owner:            1 (R-07)

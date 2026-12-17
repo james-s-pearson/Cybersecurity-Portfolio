@@ -55,6 +55,14 @@ def get_score(risk):
 def get_duedate(risk):
     return risk["review_due"]
 
+def get_change(before, now):
+    if now > before:
+        return "Rising"
+    elif now < before:
+        return "Falling"
+    else:
+        return "Steady"
+
 REPORT_DATE = date.fromisoformat("2026-10-15")
 valid_risks = []
 bad_rows = []
@@ -71,6 +79,7 @@ with open("risk_register_sample.csv", newline="", encoding="utf-8") as file:
 for risk in valid_risks:
     risk["score"] = int(risk['likelihood']) * int(risk['impact'])
     risk["review_due"] = date.fromisoformat(risk["last_reviewed"]) + timedelta(days=int(risk["review_every_days"]))
+    risk["kri_change"] = get_change(int(risk["kri_previous"]), int(risk["kri_current"]))
 
 print("\nValid Risks:")
 ranked_risks = sorted(valid_risks, key=get_score, reverse=True)
@@ -84,7 +93,17 @@ for risk in ranked_dates:
         days_late = (REPORT_DATE - risk['review_due']).days
         print(f"{risk['risk_id']} - review was due {risk['review_due']} ({days_late} days overdue)")
 
-print("\nKey Risk Indicators:")
+print("\nKRIs At Or Above Threshold:")
+for risk in ranked_risks:
+    if int(risk["kri_current"]) >= int(risk["risk_threshold"]):
+        print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_current']} (threshold {risk['risk_threshold']}) - {risk['kri_change']}")
+
+print("\nKRIs Rising Toward Threshold:")
+for risk in ranked_risks:
+    if risk["kri_change"] == "Rising" and (int(risk["kri_current"]) < int(risk["risk_threshold"])):
+        print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_current']} (threshold {risk['risk_threshold']})")
+
+print("\nRegister Summary:")
 high_or_critical = 0
 for risk in valid_risks:
     if risk['score'] >= 10:

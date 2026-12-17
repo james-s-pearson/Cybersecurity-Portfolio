@@ -54,8 +54,10 @@ Topics this project builds, using the SY0-701 domain names:
 - Score each risk as likelihood x impact, and assign a band.
 - Rank the risks from highest to lowest score.
 - Flag risks whose review is overdue.
-- Report KRIs: the number of high and critical risks, the share with an
-  overdue review, and risks with no owner.
+- Compare each risk's KRI with its threshold, and list the ones that need action
+  now and the ones rising toward it.
+- Summarize the register: the number of high and critical risks, the share with
+  an overdue review, and risks with no owner.
 - Draw a bar chart of the number of risks in each band.
 - Report rows with invalid scores instead of crashing.
 
@@ -94,7 +96,25 @@ these harms reaches.
 - **1, Negligible:** no noticeable effect on operations, data, costs,
   compliance or reputation
 
-## Risk threshold
+## KRIs and thresholds
+
+Each risk in the register has a key risk indicator (KRI): something measurable
+that shows whether the risk is becoming more likely or more harmful.
+
+- **`kri`:** what is measured
+- **`kri_previous` and `kri_current`:** the last two readings, which show
+  whether it is rising or falling
+- **`risk_threshold`:** the owner acts when the current reading reaches or goes
+  above this number
+
+The score has a different job. It shows how serious a risk is compared with the
+others. When a KRI moves, the owner should review the likelihood and impact
+scores too.
+
+To keep the sample simple, each risk has one KRI, and a higher reading is always
+worse. A real risk can have several KRIs.
+
+## Risk treatment policy
 
 Every risk needs a named owner. Any risk rated High or Critical also needs a
 treatment plan. A lower-rated risk can be raised to this level when its score
@@ -134,13 +154,18 @@ data, then opens the chart in a window. Close the window to end the program.
 Part of the output:
 
 ```text
-Overdue Review:
-R-06 - review was due 2026-08-28 (48 days overdue)
-R-09 - review was due 2026-09-28 (17 days overdue)
-R-01 - review was due 2026-09-29 (16 days overdue)
-R-03 - review was due 2026-10-12 (3 days overdue)
+KRIs At Or Above Threshold:
+R-04 - Critical patches more than 14 days late: 3 (threshold 1) - Rising
+R-01 - Staff who click in phishing tests (%): 7 (threshold 5) - Rising
+R-03 - Critical vendors with an overdue security review: 1 (threshold 1) - Steady
+R-07 - Storage buckets open to the public: 2 (threshold 1) - Falling
+R-10 - Critical tasks only one person can do: 4 (threshold 2) - Steady
 
-Key Risk Indicators:
+KRIs Rising Toward Threshold:
+R-02 - Days since the last successful backup restore test: 45 (threshold 90)
+R-09 - Hours to notify in the latest breach drill: 60 (threshold 72)
+
+Register Summary:
 High or Critical: 8 of 12
 Overdue reviews: 4 of 12 (33%)
 Risks with no owner: 1 (R-07)
@@ -160,7 +185,7 @@ one has no owner.
 - [x] 2. Validate likelihood and impact; report bad rows.
 - [x] 3. Score, band and rank the risks.
 - [x] 4. Flag overdue reviews.
-- [x] 5. Calculate the KRIs.
+- [x] 5. Compare the KRIs with their thresholds and summarize the register.
 - [x] 6. Draw the chart of risks by band.
 - [ ] 7. Add `pytest` tests for scoring and banding.
 

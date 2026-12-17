@@ -1,15 +1,15 @@
-risk_id,title,category,likelihood,impact,owner,treatment,last_reviewed,review_every_days
-R-01,Phishing leads to credential theft,People,4,4,Ana Ruiz,Mitigate,2026-07-01,90
-R-02,Ransomware on file servers,Technology,3,5,Dev Patel,Mitigate,2026-09-01,90
-R-03,Third-party vendor data breach,Third party,3,4,Ben Cho,Transfer,2026-04-15,180
-R-04,Unpatched internet-facing systems,Technology,4,5,Dev Patel,Mitigate,2026-09-20,30
-R-05,Lost or stolen laptop,Physical,3,3,Carla Diaz,Mitigate,2026-08-01,90
-R-06,Insider misuse of access,People,2,4,Ben Cho,Mitigate,2026-03-01,180
-R-07,Cloud storage misconfiguration,Technology,3,4,,Mitigate,2026-09-10,90
-R-08,Data center power outage,Physical,1,4,Carla Diaz,Accept,2026-01-15,365
-R-09,Regulatory fine for late breach notice,Compliance,2,5,Erin Moss,Mitigate,2026-06-30,90
-R-10,Key person dependency in security team,People,4,3,Ana Ruiz,Mitigate,2026-10-01,90
-R-11,Business email compromise payment fraud,Technology,5,5,Erin Moss,Mitigate,2026-10-05,30
-R-12,Legacy application past end of support,Technology,6,3,Dev Patel,Mitigate,2026-09-01,90
-R-13,Unapproved cloud apps (shadow IT),Third party,3,,Ben Cho,Mitigate,2026-08-20,90
-R-14,Website defacement,Technology,2,4,Dev Patel,Accept,2026-02-01,365
+risk_id,title,category,likelihood,impact,owner,treatment,last_reviewed,review_every_days,kri,kri_previous,kri_current,risk_threshold
+R-01,Phishing leads to credential theft,People,4,4,Ana Ruiz,Mitigate,2026-07-01,90,Staff who click in phishing tests (%),4,7,5
+R-02,Ransomware on file servers,Technology,3,5,Dev Patel,Mitigate,2026-09-01,90,Days since the last successful backup restore test,30,45,90
+R-03,Third-party vendor data breach,Third party,3,4,Ben Cho,Transfer,2026-04-15,180,Critical vendors with an overdue security review,1,1,1
+R-04,Unpatched internet-facing systems,Technology,4,5,Dev Patel,Mitigate,2026-09-20,30,Critical patches more than 14 days late,1,3,1
+R-05,Lost or stolen laptop,Physical,3,3,Carla Diaz,Mitigate,2026-08-01,90,Laptops without disk encryption (%),2,1,2
+R-06,Insider misuse of access,People,2,4,Ben Cho,Mitigate,2026-03-01,180,Accounts still active after someone leaves,0,0,1
+R-07,Cloud storage misconfiguration,Technology,3,4,,Mitigate,2026-09-10,90,Storage buckets open to the public,3,2,1
+R-08,Data center power outage,Physical,1,4,Carla Diaz,Accept,2026-01-15,365,Failed generator or battery tests this year,0,0,1
+R-09,Regulatory fine for late breach notice,Compliance,2,5,Erin Moss,Mitigate,2026-06-30,90,Hours to notify in the latest breach drill,48,60,72
+R-10,Key person dependency in security team,People,4,3,Ana Ruiz,Mitigate,2026-10-01,90,Critical tasks only one person can do,4,4,2
+R-11,Business email compromise payment fraud,Technology,5,5,Erin Moss,Mitigate,2026-10-05,30,Payment changes made without a call-back check,1,0,1
+R-12,Legacy application past end of support,Technology,6,3,Dev Patel,Mitigate,2026-09-01,90,Open critical vulnerabilities in the application,0,1,1
+R-13,Unapproved cloud apps (shadow IT),Third party,3,,Ben Cho,Mitigate,2026-08-20,90,Unapproved cloud apps in use,6,8,5
+R-14,Website defacement,Technology,2,4,Dev Patel,Accept,2026-02-01,365,Unauthorized website changes this quarter,0,0,1
