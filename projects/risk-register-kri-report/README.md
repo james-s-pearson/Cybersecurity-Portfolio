@@ -1,6 +1,6 @@
 # Risk Register and KRI Report
 
-> **Status:** working; automated tests are planned next
+> **Status:** finished
 
 A command-line tool that reads a risk register, scores and ranks each risk,
 flags overdue reviews, calculates key risk indicators (KRIs) and draws a chart
@@ -134,11 +134,13 @@ multiply them to get the annualized loss expectancy (ALE).
 - Dates with `timedelta`
 - Charts with `matplotlib`
 - Validating numbers in a range
+- Automated tests with `pytest`
 
 ## Requirements
 
 - Python 3.13
 - `matplotlib`
+- `pytest` for the tests
 
 ## Usage
 
@@ -171,6 +173,12 @@ Overdue reviews: 4 of 12 (33%)
 Risks with no owner: 1 (R-07)
 ```
 
+To run the tests:
+
+```sh
+python3 -m pytest
+```
+
 ## Sample data
 
 `risk_register_sample.csv` has 14 made-up risks. Two have invalid scores, and
@@ -187,7 +195,7 @@ one has no owner.
 - [x] 4. Flag overdue reviews.
 - [x] 5. Compare the KRIs with their thresholds and summarize the register.
 - [x] 6. Draw the chart of risks by band.
-- [ ] 7. Add `pytest` tests for scoring and banding.
+- [x] 7. Add `pytest` tests for scoring and banding.
 
 **Done when:** the ranking, overdue list and KRIs match `expected_output.txt`,
 and the chart can be read without explanation.

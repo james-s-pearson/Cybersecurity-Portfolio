@@ -97,10 +97,9 @@ happens.
   Obsidian plugin for code highlighting with security features, and Neon
   Alley, an Obsidian theme. Both are listed in Obsidian's community
   directory. An AI assistant generated the code, and I tested every version.
-- **[Risk register and KRI report](projects/risk-register-kri-report/)**
-  (working; tests planned): a Python command-line tool that scores and ranks
-  risks, flags overdue reviews, reports key risk indicators and charts the
-  results. See
+- **[Risk register and KRI report](projects/risk-register-kri-report/)**:
+  a Python command-line tool that scores and ranks risks, flags overdue
+  reviews, reports key risk indicators and charts the results. See
   [the code](projects/risk-register-kri-report/risk_register_report.py#L27).
 
 ## Roadmap
