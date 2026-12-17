@@ -173,15 +173,15 @@ Part of the output:
 
 ```text
 KRIs At Or Above Threshold:
-R-04 - Critical patches more than 14 days late: 3 (threshold 1) - Rising
-R-01 - Staff who click in phishing tests (%): 7 (threshold 5) - Rising
-R-03 - Critical vendors with an overdue security review: 1 (threshold 1) - Steady
-R-07 - Storage buckets open to the public: 2 (threshold 1) - Falling
-R-10 - Critical tasks only one person can do: 4 (threshold 2) - Steady
+R-04 - Critical patches more than 14 days late: 1 -> 3 (threshold 1) - Rising
+R-01 - Staff who click in phishing tests (%): 4 -> 7 (threshold 5) - Rising
+R-03 - Critical vendors with an overdue security review: 1 -> 1 (threshold 1) - Steady
+R-07 - Storage buckets open to the public: 3 -> 2 (threshold 1) - Falling
+R-10 - Critical tasks only one person can do: 4 -> 4 (threshold 2) - Steady
 
 KRIs Rising Toward Threshold:
-R-02 - Days since the last successful backup restore test: 45 (threshold 90)
-R-09 - Hours to notify in the latest breach drill: 60 (threshold 72)
+R-02 - Days since the last successful backup restore test: 30 -> 45 (threshold 90)
+R-09 - Hours to notify in the latest breach drill: 48 -> 60 (threshold 72)
 
 Register Summary:
 High or Critical: 8 of 12

@@ -100,12 +100,12 @@ if __name__ == "__main__":
     print("\nKRIs At Or Above Threshold:")
     for risk in ranked_risks:
         if int(risk["kri_current"]) >= int(risk["risk_threshold"]):
-            print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_current']} (threshold {risk['risk_threshold']}) - {risk['kri_change']}")
+            print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_previous']} -> {risk['kri_current']} (threshold {risk['risk_threshold']}) - {risk['kri_change']}")
 
     print("\nKRIs Rising Toward Threshold:")
     for risk in ranked_risks:
         if risk["kri_change"] == "Rising" and (int(risk["kri_current"]) < int(risk["risk_threshold"])):
-            print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_current']} (threshold {risk['risk_threshold']})")
+            print(f"{risk['risk_id']} - {risk['kri']}: {risk['kri_previous']} -> {risk['kri_current']} (threshold {risk['risk_threshold']})")
 
     print("\nRegister Summary:")
     high_or_critical = 0
