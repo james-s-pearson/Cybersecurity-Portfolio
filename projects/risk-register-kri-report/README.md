@@ -40,6 +40,22 @@ logic.
 
 ## How this was made
 
+This is an original project, not a course exercise or a tutorial. It is based
+on the work that GRC job postings ask for. An AI assistant drafted the first
+objectives and stages, and I changed them as the project went on.
+
+I built it in seven stages, from reading the register to writing automated
+tests. I wrote the code in Python, with the assistant as my tutor.
+
+The risk decisions are mine: what each score means, which risks need an owner
+or a treatment plan, and how a KRI and its threshold show when to act. Some of
+them came from disagreeing with the assistant, and [NOTES.md](NOTES.md)
+explains why. The biggest change was redesigning the register around KRIs and
+their thresholds.
+
+The sample data is made up. The assistant generated it, and I had it corrected
+where it did not fit my rules.
+
 ## Security+ connection
 
 Topics this project builds, using the SY0-701 domain names:
