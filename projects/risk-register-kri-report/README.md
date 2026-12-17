@@ -19,6 +19,25 @@ this connects my PMP experience with security risk.
 For GRC vendor roles, risk registers are the core of what GRC platforms
 manage for customers.
 
+## Why not just use Excel?
+
+For a register with 14 risks, I would. Excel can score the risks, flag late
+reviews and draw the chart.
+
+I wrote this as a program to practice Python on a process I already know from
+project management. The register is the record: people decide what goes in it.
+The program is the report: it works out the scores, the ranking and what is
+overdue.
+
+A script becomes the better choice when:
+
+- the report has to run on a schedule, without anyone opening a file
+- the data comes from several teams or systems
+- the rules need to be tested and protected from accidental changes
+
+This version does not do all of that yet. It is a small, working example of the
+logic.
+
 ## How this was made
 
 ## Security+ connection
