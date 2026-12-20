@@ -37,7 +37,9 @@
 
 - A console can play online without accepting incoming connections, because it
   starts the conversation and the router lets the replies back in.
-- A scan shows what answered at that moment, not everything I own.
+- One scan is a snapshot, not a full picture. My inventory has more than 60
+  devices, and fewer than 30 answered the first scan. Many were asleep, so the
+  time I scan matters, and I expect the weekly results to vary.
 - My inventory says what should happen and a scan says what is happening. The
   difference between them is the finding.
 - Features I never chose to use were turned on, such as USB sharing with nothing
@@ -62,10 +64,10 @@
 
 ## Questions I answered along the way
 
-1. **What did the scan find that my inventory missed, and the other way round?**
-   The scan found a smart-home hub. My inventory had a printer, computers and a
-   game console that were asleep or did not answer the first scan. I needed both
-   lists to see both gaps.
+1. **What did the scan find that my inventory missed, and the other way
+   around?** The scan found a smart-home hub. My inventory had a printer,
+   computers and a game console that were asleep or did not answer the first
+   scan. I needed both lists to see both gaps.
 2. **Which finding was the highest risk, and why?** F-03, the hub. I found no
    setting to turn the service off, and I have not confirmed whether it asks for
    a password. I fixed F-02, and F-01 is turned off on trial.
