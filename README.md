@@ -1,10 +1,10 @@
 # Cybersecurity Portfolio
 
-Original projects and learning work that apply project management and Python
-to everyday security work: running security projects, tracking controls,
-managing risk, prioritizing vulnerabilities and analyzing logs. They are built
-in stages, tested against safe sample data, and documented with notes on what
-went wrong and what I learned.
+Original projects and learning work that apply project management, Python and
+hands-on testing to everyday security work: running security projects, tracking
+controls, managing risk, prioritizing vulnerabilities and analyzing logs. They
+are built in stages, using safe sample data or my own systems, and documented
+with notes on what went wrong and what I learned.
 
 ## About me
 
@@ -103,8 +103,8 @@ happens.
   [the code](projects/risk-register-kri-report/risk_register_report.py#L27).
 - **[Home network attack-surface monitoring](projects/home-attack-surface-monitoring/)**:
   an assessment of my own home network with Nmap: rules of engagement, an
-  inventory, rated findings, fixes and a rescan. Weekly monitoring starts
-  December 26, 2026.
+  inventory, rated findings, fixes and a rescan. In progress, with weekly
+  monitoring.
 
 ## Roadmap
 
@@ -145,10 +145,10 @@ Alongside these:
   Box and the case study's customer success plan (running a deployment as a
   project), the control and risk projects (what GRC platforms do for
   customers), and the password policy project (hands-on web API work).
-- **GRC:** the control evidence tracker, risk register, vulnerability report
-  and password policy projects.
-- **SOC:** the vulnerability report and failed-login detector, plus my TryHackMe
-  work.
+- **GRC:** the control evidence tracker, risk register, home network assessment,
+  vulnerability report and password policy projects.
+- **SOC:** the home network assessment, vulnerability report and failed-login
+  detector, plus my TryHackMe work.
   Treelights also flags indicators of compromise, leaked secrets and hidden
   characters in security notes.
 
@@ -158,9 +158,10 @@ Each project's README will also list the Security+ topics it builds.
 
 - `README.md`: what it does, why it matters, how it was made (including any AI
   use), its Security+ connection, the stages and the sample data.
-- A Python file (or document templates) that starts with the prompt.
-- Safe sample input, and for most coding projects an `expected_output.txt` to
-  check results against.
+- The work itself: a Python file that starts with the prompt, document
+  templates, or an assessment with its findings.
+- For coding projects, safe sample input, and usually an `expected_output.txt`
+  to check results against.
 - `NOTES.md`: what went wrong, what I learned and the decisions I made.
 
 ## Safety and ethics
@@ -182,6 +183,7 @@ Each project's README will also list the Security+ topics it builds.
 - `matplotlib` for the risk register chart
 - `requests` for the projects that call web APIs
 - `pytest` for the tests
+- Nmap for the home network project
 
 Each project's README explains how to run it.
 
