@@ -101,6 +101,10 @@ happens.
   a Python command-line tool that scores and ranks risks, flags overdue
   reviews, reports key risk indicators and charts the results. See
   [the code](projects/risk-register-kri-report/risk_register_report.py#L27).
+- **[Home network attack-surface monitoring](projects/home-attack-surface-monitoring/)**:
+  an assessment of my own home network with Nmap: rules of engagement, an
+  inventory, rated findings, fixes and a rescan. Weekly monitoring starts
+  December 26, 2026.
 
 ## Roadmap
 
@@ -161,9 +165,10 @@ Each project's README will also list the Security+ topics it builds.
 
 ## Safety and ethics
 
-- Only made-up passwords, fake logs and fictional company data are used.
-- Anything that touches the network runs against my own machine, or against
-  systems I have written permission to test.
+- All data is either made up (passwords, logs, companies) or real and sanitized,
+  with identifying details removed.
+- Anything that touches a network runs against my own systems and network, or
+  against systems I have written permission to test.
 - No secrets, keys or real credentials are ever committed.
 - Any bug bounty work will follow each program's published scope and rules,
   and findings will be reported responsibly.
