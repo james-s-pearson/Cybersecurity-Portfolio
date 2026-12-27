@@ -7,16 +7,23 @@
 - **December 19, 2026, router rescan:** port 20005 closed and the other five
   open ports did not change. Expected, because I turned off USB sharing (F-02).
 - **December 19, 2026, not yet rescanned:** UPnP and WPS turned off, and HTTPS
-  turned on for the settings page. I expect port 1900 to be closed on
-  December 26.
+  turned on for the settings page. I expect port 1900 to be closed in
+  the first weekly scan.
+- **Week 1:** a quicker scan of the same 1,000 ports, then a service scan of
+  the devices that were new or had moved. Port 1900 was closed (F-01), and the
+  hub's port was still open (F-03). Four devices that did not answer the
+  baseline answered this time, and all were in my inventory. One device was
+  not: a speaker, now added. One device had a new address, which is normal on a
+  home network. Nothing else was surprising.
 
 ## What went wrong
 
 - **The first scan took about two hours** and ran past the time I had agreed
-  with my household. I got their agreement to finish it. The weekly scans need a
-  quicker command.
-- **My inventory had a gap.** I listed the devices that use a smart-home hub,
-  but not the hub.
+  with my household. I got their agreement to finish it. The weekly command,
+  with fewer retries and no service identification, took about 5 minutes.
+- **My inventory had gaps.** I listed the devices that use a smart-home hub,
+  but not the hub. The first weekly scan then found a speaker I had not
+  listed.
 - **My first test of F-03 could not work.** I sent plain requests to a port that
   turned out to be encrypted, so silence proved nothing. I repeated the test
   through the encryption, and it still did not answer.
@@ -25,6 +32,12 @@
 
 - **Turn UPnP off on trial, not for good.** Other people play games on this
   network, so they get a week to find problems before I close F-01.
+- **Keep F-01 at mitigated after the trial.** Nobody reported a problem, but
+  voice chat is still not tested. No complaints is not the same as a test.
+- **Stop after one weekly scan.** I am rebuilding this network in my home SOC
+  lab, with separate networks and ongoing monitoring. More weekly scans of a
+  network about to be replaced would add little. This project is the baseline
+  for the rebuild, and the trend belongs to the new network.
 - **Turn off USB sharing.** Nobody used it, so there was nothing to lose.
 - **Leave F-03 open at Medium.** An encrypted port that does not answer is a
   good sign, not proof.
@@ -61,16 +74,21 @@
   the smart devices.
 - Up to date is not the same as supported. My router's firmware is current, but
   no more fixes are coming.
+- An inventory goes stale. A device can join the network without anyone
+  updating the list, which is why the scan has to repeat.
+- A wide, quick scan to spot changes, then a detailed scan of only what changed,
+  turned a two-hour job into minutes.
 
 ## Questions I answered along the way
 
 1. **What did the scan find that my inventory missed, and the other way
-   around?** The scan found a smart-home hub. My inventory had a printer,
-   computers and a game console that were asleep or did not answer the first
-   scan. I needed both lists to see both gaps.
+   around?** The scan found a smart-home hub, and the first weekly scan found
+   a speaker. My inventory had a printer, computers and a game console that
+   were asleep or did not answer the first scan. I needed both lists to see
+   both gaps.
 2. **Which finding was the highest risk, and why?** F-03, the hub. I found no
    setting to turn the service off, and I have not confirmed whether it asks for
-   a password. I fixed F-02, and F-01 is turned off on trial.
+   a password. I fixed F-02, and F-01 is mitigated.
 3. **What can't a scan tell me about a device's security?** Whether its password
    is strong, whether it still gets updates, or who can sign in to its account.
    It also misses devices that are off and ports I did not check. Even what it

@@ -8,7 +8,8 @@ behind it. The numbers in parentheses are Security+ SY0-701 objectives.
 
 **Fixed**
 
-- UPnP turned off (F-01, on trial until December 26).
+- UPnP turned off (F-01, mitigated; port 1900 was closed in the first weekly
+  scan).
 - USB sharing turned off (F-02, confirmed by a rescan).
 - WPS turned off, and HTTPS turned on for the router's settings page.
 

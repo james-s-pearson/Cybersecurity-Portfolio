@@ -22,7 +22,8 @@ accept incoming connections. This table groups them by type, without counts.
 
 I identified every device that answered the discovery scan. The hub was the one
 device missing from my inventory: I had listed the devices that use it, but not
-the hub itself.
+the hub itself. The first weekly scan found a second gap, a speaker, which I
+have added to my inventory.
 
 ## Register
 
@@ -42,9 +43,11 @@ the hub itself.
 - **Fix:** turned UPnP off on December 19, 2026.
 - **Test:** an online game on that console still connected and played. Voice
   chat is not tested yet.
+- **Week 1:** port 1900 was closed, and nobody in the household reported a
+  problem.
 - **If it causes problems:** turn UPnP back on and accept the risk with a
   reason, or open only the ports the console needs.
-- **Status:** mitigated, on trial until December 26, 2026
+- **Status:** mitigated. I will close it once voice chat is tested.
 
 ### F-02: A port I could not identify
 
@@ -79,6 +82,7 @@ the hub itself.
 - **Rating:** Medium, provisional. I have no evidence that anything is exposed.
 - **Plan:** move the hub to a separate network, so fewer devices can reach it. I
   will confirm the design in my home lab project.
+- **Week 1:** the port was still open, as expected before the fix.
 - **Target:** by the end of January 2027
 - **Status:** open
 

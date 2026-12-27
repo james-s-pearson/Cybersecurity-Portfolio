@@ -1,7 +1,8 @@
 # Home Network Attack-Surface Monitoring
 
-> **Status:** in progress. The first assessment is done. Weekly monitoring
-> starts December 26, 2026, and I will add its results here.
+> **Status:** complete. The assessment and the first weekly scan are done.
+> Ongoing monitoring continues in my home SOC lab, where the network is being
+> rebuilt.
 
 I assessed my own home network the way a small vulnerability management program
 would: agree on the rules, list what should be there, scan for what is there,
@@ -17,15 +18,18 @@ getting permission, knowing what you own, deciding what matters, fixing it and
 proving the fix. Vulnerability management and GRC teams do the same work at a
 larger scale.
 
-## Results so far
+## Results
 
 - **11 devices** had at least one open port among the 1,000 TCP ports checked.
-- **4 findings**, all rated Medium: 1 closed, 1 mitigated and on trial, and 2
-  open with a planned fix.
+- **4 findings**, all rated Medium: 1 closed, 1 mitigated, and 2 open with a
+  planned fix.
+- **The first weekly scan** took about 5 minutes, against about 2 hours for the
+  baseline. It confirmed the UPnP fix and found a speaker missing from my
+  inventory.
 - **No path in from the internet** was found in the router settings I checked:
   port forwarding, DMZ, UPnP and remote management are all off or empty.
 - **Biggest lesson:** the gap between my inventory and the scan was as useful as
-  the list of open ports.
+  the list of open ports. Both scans found a device I had not listed.
 
 ## What is in this folder
 
@@ -48,12 +52,15 @@ inventory are left out. Raw scans stay on my computer.
 - [x] 3. Run a discovery scan and match it to the inventory.
 - [x] 4. Run a service scan.
 - [x] 5. Record and rate the findings.
-- [x] 6. Fix what I can, and rescan to prove it. One fix is proven, one is on
-  trial, and two findings are open.
-- [ ] 7. Monitor: scan weekly and compare each scan with the one before.
+- [x] 6. Fix what I can, and rescan to prove it. One fix is proven, one is
+  mitigated, and two findings are open.
+- [x] 7. Monitor: the first weekly scan is compared with the baseline and
+  logged. Ongoing monitoring continues in my home SOC lab.
 
-**Done when:** three weekly scans are compared and logged, and every finding is
-closed or has an owner, a plan and a target.
+**Done when:** the first weekly scan is compared and logged, and every finding
+is closed or has an owner, a plan and a target. I planned three weekly scans,
+then stopped after one because the network is being rebuilt; see
+[NOTES.md](NOTES.md).
 
 ## How this was made
 

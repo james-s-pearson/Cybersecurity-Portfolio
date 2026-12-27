@@ -18,8 +18,9 @@ update these rules before scanning the new segments.
 ## Schedule
 
 - First scan: December 18, 2026.
-- Weekly scans: from December 26, 2026, through January 9, 2027, with an
-  optional fourth on January 16.
+- Weekly scans: three weeks after the baseline, with an optional fourth.
+  Results are labeled by week. I stopped after the first, because the network
+  is being rebuilt (see NOTES.md).
 - Anything outside the schedule needs the household's agreement first, and is
   recorded. This happened three times: to finish the first scan, to rescan a fix
   and to check one finding more closely.

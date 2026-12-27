@@ -103,8 +103,8 @@ happens.
   [the code](projects/risk-register-kri-report/risk_register_report.py#L27).
 - **[Home network attack-surface monitoring](projects/home-attack-surface-monitoring/)**:
   an assessment of my own home network with Nmap: rules of engagement, an
-  inventory, rated findings, fixes and a rescan. In progress, with weekly
-  monitoring.
+  inventory, rated findings, fixes, a rescan and a first weekly scan. Complete;
+  monitoring continues in my home lab.
 
 ## Roadmap
 
