@@ -1,0 +1,48 @@
+{
+  "report_date": "2026-10-15",
+  "note": "Recorded answers for fictional vendors on the reserved .example domain. Used by --offline mode and by the tests.",
+  "domains": {
+    "payroll.example": {
+      "txt_records": ["v=spf1 include:_spf.mailhost.example -all", "google-site-verification=abc123"],
+      "dmarc_records": ["v=DMARC1; p=reject; rua=mailto:dmarc@payroll.example"],
+      "tls": {"trusted": true, "version": "TLSv1.3", "not_after": "2026-12-29", "issuer": "Example Public CA"},
+      "headers": {"strict-transport-security": "max-age=31536000; includeSubDomains"},
+      "security_txt": true
+    },
+    "clouddocs.example": {
+      "txt_records": ["v=spf1 include:mail.clouddocs.example ~all"],
+      "dmarc_records": ["v=DMARC1; p=quarantine; pct=100"],
+      "tls": {"trusted": true, "version": "TLSv1.3", "not_after": "2026-11-04", "issuer": "Example Public CA"},
+      "headers": {"strict-transport-security": "max-age=15552000"},
+      "security_txt": false
+    },
+    "marketmail.example": {
+      "txt_records": ["v=spf1 ip4:198.51.100.25 ~all"],
+      "dmarc_records": ["v=DMARC1; p=none; rua=mailto:reports@marketmail.example"],
+      "tls": {"trusted": true, "version": "TLSv1.2", "not_after": "2027-02-12", "issuer": "Example Public CA"},
+      "headers": {},
+      "security_txt": false
+    },
+    "snacks.example": {
+      "txt_records": [],
+      "dmarc_records": [],
+      "tls": {"trusted": true, "version": "TLSv1.2", "not_after": "2027-05-03", "issuer": "Example Public CA"},
+      "headers": {},
+      "security_txt": false
+    },
+    "legacyhr.example": {
+      "txt_records": ["v=spf1 +all"],
+      "dmarc_records": ["v=DMARC1; p=none"],
+      "tls": {"trusted": false, "version": "TLSv1", "not_after": "2026-10-12", "issuer": "Legacy HR Self-Signed"},
+      "headers": {},
+      "security_txt": false
+    },
+    "backup.example": {
+      "txt_records": ["v=spf1 include:_spf.backup.example -all"],
+      "dmarc_records": ["v=DMARC1; p=reject"],
+      "tls": {"trusted": true, "version": "TLSv1.3", "not_after": "2026-10-24", "issuer": "Example Public CA"},
+      "headers": {"strict-transport-security": "max-age=63072000; includeSubDomains; preload"},
+      "security_txt": true
+    }
+  }
+}

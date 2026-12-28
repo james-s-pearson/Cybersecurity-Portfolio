@@ -1,0 +1,7 @@
+vendor,domain,criticality,data_shared
+PayrollPro,payroll.example,high,Employee personal and bank data
+CloudDocs,clouddocs.example,high,Confidential contracts
+MarketMail,marketmail.example,medium,Customer email addresses
+OfficeSnacks,snacks.example,low,Office address only
+LegacyHR,legacyhr.example,high,Employee personal data
+SecureBackup,backup.example,high,Full backups of business data

@@ -105,6 +105,11 @@ happens.
   an assessment of my own home network with Nmap: rules of engagement, an
   inventory, rated findings, fixes, a rescan and a first weekly scan. Complete;
   monitoring continues in my home lab.
+- **[Third-party security posture assessor](projects/third-party-security-posture-assessor/)**:
+  a Python tool that scores vendors' public security signals (email
+  authentication, TLS certificates and HSTS, a security contact) against a
+  documented methodology, and writes a vendor risk report with follow-up
+  questions. In progress.
 
 ## Roadmap
 
@@ -144,9 +149,11 @@ Alongside these:
 - **Customer-facing roles at security and GRC vendors:** Project Manager in a
   Box and the case study's customer success plan (running a deployment as a
   project), the control and risk projects (what GRC platforms do for
-  customers), and the password policy project (hands-on web API work).
-- **GRC:** the control evidence tracker, risk register, home network assessment,
-  vulnerability report and password policy projects.
+  customers), the vendor risk assessor (vendor risk is a daily customer
+  conversation at security vendors), and the password policy project
+  (hands-on web API work).
+- **GRC:** the control evidence tracker, risk register, vendor risk assessor,
+  home network assessment, vulnerability report and password policy projects.
 - **SOC:** the home network assessment, vulnerability report and failed-login
   detector, plus my TryHackMe work.
   Treelights also flags indicators of compromise, leaked secrets and hidden
