@@ -91,7 +91,7 @@ happens.
   management playbook with 45 templates, two workbooks and a Claude skill, for
   agile, hybrid and technical (IT and security) projects. I designed and
   directed it, an AI assistant generated it, and I review and edit it. Version
-  0.3, under its own licence (see [Licence](#licence)).
+  0.3, under its own license (see [License](#license)).
 - **[Released software](released-software/)**: open-source software I
   designed, directed and released, each with a write-up: Treelights, an
   Obsidian plugin for code highlighting with security features, and Neon
@@ -194,7 +194,7 @@ Each project's README will also list the Security+ topics it builds.
 
 Each project's README explains how to run it.
 
-## Licence
+## License
 
 Released under the [MIT License](LICENSE), except the
 [`project-manager-in-a-box`](project-manager-in-a-box/) folder, which has its
