@@ -12,7 +12,7 @@ in notes: indicators of compromise, leaked secrets and hidden characters.
 
 - Repository:
   [james-s-pearson/treelights](https://github.com/james-s-pearson/treelights)
-- Release: 1.1.0, December 19, 2026 (MIT license); listed in Obsidian's
+- Release: 1.2.0, December 28, 2026 (MIT license); listed in Obsidian's
   community plugin directory
 - Directory listing:
   [community.obsidian.md/plugins/treelights](https://community.obsidian.md/plugins/treelights)
@@ -23,7 +23,7 @@ in notes: indicators of compromise, leaked secrets and hidden characters.
   `eval` code; every parser runs sealed off from files, the network and
   the page; and the build refuses any parser that carries JavaScript of
   its own. Tests check the built plugin, so none of this can creep back.
-- **Supply-chain risk turned into controls.** The 38 parsers written by
+- **Supply-chain risk turned into controls.** The 39 parsers written by
   other people are pinned, fingerprinted and checked for what they can
   reach; the controls are documented for users and proven by tests that
   tamper with a parser.
@@ -48,7 +48,10 @@ I designed and directed Treelights, set the evidence required before any change
 was accepted, and tested every version. The code, tests and documentation were
 generated with Claude (Anthropic's AI) over many rounds of my feedback. The
 decisions described below are mine; the engineering that carried them out was
-AI-generated and checked against the evidence I asked for.
+AI-generated and checked against the evidence I asked for. C# highlighting and
+the Windows and Linux builds were contributed by
+[NathanRWoodward](https://github.com/NathanRWoodward), the C# work with AI
+assistance (see case study 6).
 
 ## Where it started
 
@@ -76,7 +79,7 @@ the machine.
 
 ## What it does
 
-- Highlighting for 31 languages, including code inside code (for example Vim
+- Highlighting for 32 languages, including code inside code (for example Vim
   script inside Lua), in both of Obsidian's views, updated as you type
 
 ![Typing a CVE ID: it becomes a badge](images/02-typing-a-cve.gif)
@@ -135,7 +138,7 @@ carry characters you cannot see. Treelights makes them visible:
 
 ## Case study 1: supply-chain due care
 
-Treelights bundles 38 parsers written by other people. After considering reports
+Treelights bundles 39 parsers written by other people. After considering reports
 of hijacked GitHub accounts and once-trusted projects shipping malicious
 updates, I paused feature work and asked what could reach my users through those
 dependencies. The audit led to these safeguards:
@@ -156,9 +159,10 @@ dependencies. The audit led to these safeguards:
   weeks, are read, rebuilt, tested and recorded on purpose.
 - **Proof, not assurance:** tests tamper with a parser (one changed bit, one
   added byte, a fake parser asking for network access) and show the build
-  refuses each one. Release files are published with fingerprints that anyone
-  can check, and after each release so far the published files were downloaded
-  and checked byte for byte against the build that was tested.
+  refuses each one. Since version 1.2.0, release files are built on GitHub and
+  signed with proof of the commit and workflow they came from, which anyone
+  can check. Up to 1.1.0 they were built on my Mac, published with
+  fingerprints, and checked byte for byte against the build that was tested.
 
 All of this is documented for users in the project's `SECURITY.md`.
 
@@ -225,7 +229,7 @@ finding as a requirement rather than a score to argue with:
 
 The result: version 1.0.2's review moved from "Risks" (1,360 issues) to
 "Passed" (3), all of them notes about how release files are packaged,
-which the planned automated release build addresses.
+which the automated release build in 1.2.0 was made to address.
 
 ![Review: 1.0.1 Risks, 1.0.2 Passed](images/05-directory-review.png)
 
@@ -264,8 +268,35 @@ not check can be worse than no tool, so I asked for the gap to be closed:
   install the build tools, so it could not rebuild the plugin to verify it. My
   own safeguard is the likely cause: it accepts build tools only with a recorded
   fingerprint, and I had recorded them only for the type of Mac I use. The
-  published files match the build that was tested, but nobody on another system
-  can rebuild them yet. Fixing that comes first in the next release.
+  published files matched the build that was tested, but nobody on another
+  system could rebuild them. That was fixed first in 1.2.0 (see case study 6).
+
+## Case study 6: the first outside contribution
+
+In December 2026, another developer,
+[NathanRWoodward](https://github.com/NathanRWoodward), reported that Treelights
+could not be built on Windows or Linux, and offered the fix along with C#
+highlighting. This was the first code from outside the project, and part of it
+changed the build's own safeguards, so I wanted proof before merging:
+
+- **The safeguard held.** The contributor's build tool fingerprints were
+  checked against the official downloads, calculated separately. All of them
+  matched.
+- **Tested before accepted.** Both contributions were built and tested on macOS,
+  Windows and Linux. Every grammar came out the same on all three, and the C#
+  colors matched Neovim character for character on 168 code samples.
+- **A difference worth chasing.** The finished plugin file was not the same on
+  my Mac as on the other systems. The grammars were identical; the likely cause
+  was the compression step, which depends on the version of Node. That step now
+  uses one pinned package, and the build checks that every grammar unpacks to
+  the exact original.
+- **The result.** The file built on GitHub's Linux system and the one built on
+  my Mac now have the same fingerprint. Releases are built there and signed, so
+  users no longer have to trust my computer.
+- **What is still open.** Obsidian's review of 1.2.0 found one issue, down from
+  four. Its checker can now install the build tools, but the build itself does
+  not finish there, and the report does not say why. The same build passes on
+  GitHub. Finding the cause is next.
 
 ## Product decisions
 
@@ -280,16 +311,17 @@ not check can be worse than no tool, so I asked for the gap to be closed:
 
 ## Tested on
 
-macOS, Obsidian 1.15 desktop. Not yet working on phones and tablets; Windows and
-Linux not yet tested.
+macOS, on Obsidian desktop. The build and its tests also pass on Windows and
+Linux, with little testing inside Obsidian there so far. Not yet working on
+phones and tablets.
 
 ## Next
 
-A build that works on other systems and an automated one that reproduces each
-release; checks for instructions hidden in comments or in text styled to be
-invisible; phone and tablet support; testing on Windows and Linux; and
-contributions back to the projects Treelights builds on (new commands for the
-KQL parser, and publishing the YARA parser on its own).
+A build that also finishes in Obsidian's own checker; checks for instructions
+hidden in comments or in text styled to be invisible; phone and tablet support;
+more testing inside Obsidian on Windows and Linux; and contributions back to the
+projects Treelights builds on (new commands for the KQL parser, and publishing
+the YARA parser on its own).
 
 ## Closing
 
