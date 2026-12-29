@@ -66,7 +66,7 @@ The guide is here:
 
 The exercises build the habits that security scripts depend on: validating
 input before using it, handling errors without crashing, reading structured
-data, and calling web APIs with timeouts and retries. The security projects on
-the portfolio's roadmap build on the same habits. The bug hunting VM is where I
-plan to apply them to real software, always within each program's published
-scope and rules.
+data, and calling web APIs with timeouts and retries. My
+[security projects](../projects/) build on the same habits. The bug hunting VM
+is where I plan to apply them to real software, always within each program's
+published scope and rules.
