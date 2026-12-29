@@ -25,10 +25,17 @@ None yet.
 
 ## Questions I answered along the way
 
+Still to answer, as I build:
+
 1. Why can a vendor with a perfect score still be high risk?
 2. What does `p=none` actually do, and why is it a common starting point?
 3. How do 47-day certificates change certificate management for a company with
    500 domains?
 4. What would you tell a vendor who is upset about their grade?
 
-None yet.
+### Why does the tool use recorded answers instead of real domains?
+
+My code uses recorded answers so that I can test it against verifiable data.
+Live data changes, which makes checking my results unreliable. This project is
+also shared publicly, and publishing security scores for real companies would be
+irresponsible.

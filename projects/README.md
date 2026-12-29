@@ -8,6 +8,10 @@ folder has its own README, with the project's stages and current status.
   key risk indicators and charts the results.
 - **[Home Network Attack-Surface Monitoring](home-attack-surface-monitoring/)**:
   an assessment of my own home network with Nmap, from rules of engagement to
-  rated findings, fixes and a rescan.
+  rated findings, fixes, a rescan and a first weekly scan. Complete.
+- **[Third-Party Security Posture Assessor](third-party-security-posture-assessor/)**:
+  a Python tool that scores vendors' public security signals against a
+  documented methodology and writes a vendor risk report with follow-up
+  questions. In progress.
 
 Planned projects are in the [roadmap](../README.md#roadmap).

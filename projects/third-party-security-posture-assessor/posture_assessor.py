@@ -26,3 +26,17 @@
 #########################################################################
 #                            My Code
 #########################################################################
+
+import csv
+import json
+
+with open("data/fixtures.json", encoding="utf-8") as file:
+    fixtures = json.load(file)
+
+with open("data/vendors.csv", newline="", encoding="utf-8") as doc:
+    for vendor in csv.DictReader(doc):
+        name = vendor["vendor"]
+        domain = vendor["domain"]
+        criticality = vendor["criticality"]
+        txt_records = fixtures["domains"][domain]["txt_records"]
+        print(name, domain, criticality, len(txt_records))

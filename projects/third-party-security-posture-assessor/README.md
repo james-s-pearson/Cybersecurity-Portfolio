@@ -38,8 +38,8 @@ made up. My AI assistant generated them, along with the expected results, so
 that my tool can be checked against a known answer.
 
 I am building it in stages, from reading the inputs to a live mode and a memo
-for a risk committee. I personally write the code in Python, AI only supports
-as a tutor and never writes the "My Code".
+for a risk committee. I personally write the code in Python. AI only supports me
+as a tutor and never writes the code in the "My Code" section.
 
 ## Security+ connection
 
@@ -98,6 +98,22 @@ as a tutor and never writes the "My Code".
 - The vendor risk report for the six fictional vendors.
 - A one-page memo: how I would use this in a vendor onboarding process, its
   limits, and how it maps to NIST CSF 2.0 GV.SC subcategories.
+
+## Stages
+
+- [ ] 0. Describe each signal in my own words, as I score it.
+- [x] 1. Read the vendor list and the recorded answers.
+- [ ] 2. Score SPF and DMARC.
+- [ ] 3. Score the certificate, TLS version, HSTS and `security.txt`.
+- [ ] 4. Work out each vendor's total, grade, risk tier and urgent flags.
+- [ ] 5. Generate the vendor risk report with follow-up questions.
+- [ ] 6. Add `pytest` tests, including edge cases.
+- [ ] 7. Add live mode: passive checks, with timeouts.
+- [ ] 8. Write the one-page memo for a risk committee.
+
+**Done when:** the offline results match
+`answer_key/expected_offline_results.txt`, the tests pass, and the report and
+memo can be read without explanation.
 
 ## Usage
 
