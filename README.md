@@ -140,7 +140,7 @@ since.
   management playbook with 45 templates, two workbooks and a Claude skill, for
   agile, hybrid and technical (IT and security) projects. I designed and
   directed it, an AI assistant generated it, and I review and edit it. Version
-  0.3, under its own license (see [License](#license)).
+  1.0, under its own license (see [License](#license)).
 
 ### Technical foundations
 

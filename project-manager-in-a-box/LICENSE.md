@@ -24,6 +24,10 @@ As long as you follow these terms:
 
 If you adapted it, add: "Adapted from ..." and describe your changes.
 
+## Fonts
+
+The web book embeds the fonts Literata (© 2017 The Literata Project Authors), Public Sans (© 2015 The Public Sans Project Authors) and IBM Plex Mono (© 2017 IBM Corp., with Reserved Font Name "Plex"). They are licensed under the SIL Open Font License 1.1, not CC BY-NC-SA. The full notices and license are in Appendix F of the web book.
+
 ## Using this at work
 
 Using the templates and workbook to run your own projects, including at work, is fine. Selling or repackaging them, including them in paid training, or handing them to clients as a product needs my written permission.

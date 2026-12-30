@@ -1,7 +1,7 @@
 # Project Manager in a Box
 *A step-by-step playbook for Hybrid, Agile and Technical projects*
 
-By James Pearson · Version 0.3 (prototype) · Released November 2026 · CC BY-NC-SA 4.0
+By James Pearson · Version 1.0 · Released December 2026 · CC BY-NC-SA 4.0
 
 **This preview shows the Agile track, with the Technical guidance.** The other track is in [Playbook-Preview.md](Playbook-Preview.md).
 
@@ -92,13 +92,27 @@ Who is accountable for the budget, stakeholders, vendors and the gates varies by
 
 | Area | Small | Medium | Large |
 |---|---|---|---|
-| Typical profile | < 3 months, < 5 people, one team, low risk | 3‒9 months, 5–20 people, a few teams or one vendor | > 9 months, multiple teams or vendors, regulated or high risk |
+| Typical profile | < 3 months, < 5 people, one team, low risk | 3–9 months, 5–20 people, a few teams or one vendor | > 9 months, multiple teams or vendors, regulated or high risk |
 | Charter | One-page charter, approved by email | Full charter, sponsor sign-off | Full charter + business case, steering-committee approval |
 | Schedule | Start and end date; sprint calendar | Release plan with sprint and release dates | Release plan across teams, with the dependencies between teams |
-| Risk | Top-5 risks in the RAID log | Scored RAID log, reviewed bi-weekly | Risk management plan, quantitative analysis, weekly review |
-| Change control | Agile PM and sponsor agree changes to a limit by email | Change log; change request when a limit moves | Formal approval board for changes to a limit |
+| Risk | Top-5 risks in the RAID log | Scored RAID log, reviewed as in Step 4.3 | Risk management plan, quantitative analysis, weekly review |
+| Change control | Agile PM and sponsor agree changes to a limit by email | Change log; change request when a limit moves or a cost is above the Agile PM’s limit | Formal approval board for changes to a limit |
 | Reporting | Email update after each sprint | Status report after each sprint + dashboard | Status report after each sprint + monthly steering pack + gate reviews |
 | Closing | 30-minute retro + handover note | Retro, closeout report, transition sign-off | Full closeout, impact report, contract closure, audit archive |
+
+## Project repository
+
+The ‘Where it is kept’ column in every step refers to this folder structure. Set it up on day one.
+
+| Folder / file | Contents |
+|---|---|
+| 00-Admin | Charter, approvals, gate decisions, contacts |
+| 01-Initiating | Intake, business case, stakeholder register, approach worksheet |
+| 02-Planning | Requirements and features, scope statement, release plan, budget, plans (risk, comms, quality, sourcing) |
+| 03-Executing | Meeting notes, deliverables, test evidence, vendor documents |
+| 04-Monitoring | Status reports, change requests, RAID log snapshots, dashboards |
+| 05-Closing | Acceptance, transition, lessons learned, closeout and impact reports |
+| Project-Workbook-Agile.xlsx | The live tracker: release plan, requirements and features, backlog and sprints, RAID, budget, changes, decisions, acceptance, environment, dashboard |
 
 ## Chapter 1. Initiating
 *Decide whether the project should exist, and authorize it.*
@@ -246,7 +260,7 @@ Initiating turns an idea or request into an authorized project. The goal is not 
 1. Score each workstream on the suitability questions in T04 (requirement stability, feedback availability, cost of change, regulation and so on).
 2. Choose Agile when every workstream scores agile and the project can work inside three limits with a named Product Owner. Otherwise choose Hybrid.
 3. Switch on Technical if the project changes production systems, data or access, or has security, privacy or regulatory obligations.
-4. Pick the project size using the tailoring table in ‘How to use this playbook’.
+4. Pick the project size using the table in ‘Tailoring: Small, Medium, Large’, near the front of this playbook.
 5. Record what you will skip or simplify and why.
 
 > **Agile:** On the Agile track every workstream runs in sprints, inside the three limits: the end date, the budget and the out-of-scope statement.
@@ -310,7 +324,7 @@ Initiating turns an idea or request into an authorized project. The goal is not 
 | Output | Where it is kept | Responsible |
 |---|---|---|
 | Gate decision | Decision Log | Sponsor |
-| Kickoff notes and action items | 03-Executing/Meetings; actions in the workbook | PM |
+| Kickoff notes and action items | 03-Executing/Meetings; actions listed in the notes (T05) | PM |
 
 **Templates:** [T05 Kickoff Meeting Kit](../02-Templates/T05-Kickoff-Meeting-Kit-Agile.docx), [T18 Meeting Agenda & Minutes](../02-Templates/T18-Meeting-Agenda-Minutes.docx), [T17 Decision Log](../02-Templates/T17-Decision-Log.xlsx)
 
@@ -472,7 +486,7 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 **How to do it**
 
 1. Cost the team: the cost of one sprint (people times hours times rate, or a vendor’s price per sprint) times the number of sprints in the release plan.
-2. Add the fixed costs: licences, tools, external tests, training.
+2. Add the fixed costs: licenses, tools, external tests, training.
 3. Add a contingency reserve for identified risks and get management to agree a reserve for unknowns.
 4. Phase the spend by sprint or month.
 5. Have the Finance Partner validate it, then get the sponsor’s approval. The approved budget is a limit: moving it needs a change request (Step 4.2).
@@ -507,7 +521,7 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 
 **How to do it**
 
-1. List the roles needed and the percentage of each person’s time, by month.
+1. List the roles needed and the percentage of each person’s time, by month. The Setup tab holds one allocation per person; keep a monthly split, if you need one, in 02-Planning.
 2. Plan people at about 60 to 80% of their available project time, after subtracting meetings and leave (a common focus factor in agile capacity planning; a rule of thumb, not a standard). Support work and surprises take the rest, and waiting and delays grow sharply as a team nears full load, so a plan that fills everyone’s week leaves no room to recover. If the plan needs more than people can give, change it now: move work, add people or cut scope. Cross-train so that no task depends on one person, and plan around known leave.
 3. Get managers to commit those people in writing.
 4. Build the RACI (T10) with the Agile roles and exactly one Accountable per row. Name who is accountable for the budget, stakeholders, vendors and each gate. On the Agile track this varies by project: the Agile PM, the Product Owner or the sponsor.
@@ -546,14 +560,14 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 
 1. Run a risk workshop. Go category by category: scope, schedule, cost, people, technology, vendors, compliance, change adoption.
 2. Write each risk as ‘Because of <cause>, <event> may occur, leading to <impact>’.
-3. Before scoring, agree what the numbers mean on this project. A scale that suits a three-month internal project will mislead a nine-month one. Five levels is a common choice, not a requirement. The example scale below is for a Medium project. Write your own limits in days and money, keep them with the RAID log, and use them every time so everyone scores the same way.
+3. Before scoring, agree what the numbers mean on this project. A scale that suits a three-month internal project will mislead a nine-month one. Five levels is a common choice, not a requirement. The example scale below is for a Medium project. Write your own limits in days and money, keep them in 02-Planning, and use them every time so everyone scores the same way.
 4. Score probability and impact from 1 to 5. Anything scoring 12 or more is Red and 6–11 is Amber.
 5. Choose a response (avoid, mitigate, transfer, accept) with an owner and a due date.
 6. Copy the assumptions from the scope statement and the external dependencies into the same log.
 
 > **Agile:** Review the risks at every sprint review. The demos often reveal new ones.
 >
-> **Technical (IT + Security):** Run a threat model (e.g., STRIDE) for new systems and record security risks in the RAID log with the Security Lead as owner. Include vendor and third-party risk.
+> **Technical (IT + Security):** Run a threat model (e.g., STRIDE) for new systems and record security risks in the RAID log. The owner is the business or system owner who has the authority to accept the risk; the Security Lead advises, recommends the response and checks that it works. Score a security risk on the security impact scale as well as the delivery scale, and use the higher impact, because a breach can do its harm after the project has finished. Include vendor and third-party risk.
 
 **Done when:** Top risks scored; Every Red/Amber risk has an owner and response; Assumptions logged
 
@@ -566,6 +580,16 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 | 3 | About as likely as not | About a week’s slip, or a cost the sponsor should hear about |
 | 4 | More likely than not | Puts a milestone or the contingency reserve at risk |
 | 5 | Expected to happen | Puts the project’s goal or go-live at risk |
+
+**Example security impact scale (Technical track)**
+
+| Impact | Data and access | Service | Legal and trust |
+|---|---|---|---|
+| 1 | No sensitive data or access involved | Brief, and users do not notice | None |
+| 2 | Internal data seen by the wrong people inside the organization | Short outage with a workaround | Handled internally |
+| 3 | A small amount of confidential data exposed or changed | A key function down for up to a day | Complaints, or legal advice needed |
+| 4 | Confidential or regulated data about many people exposed or changed | Down for longer than the recovery time objective (RTO) | Regulators or customers may have to be told |
+| 5 | Widespread breach, or loss of control of the system | Service or data cannot be recovered | Legal action, fines or lasting loss of trust |
 
 ### 2.7 Plan communications and stakeholder engagement
 
@@ -636,9 +660,23 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 
 > **Agile:** The Definition of Done is the main quality standard on the Agile track. An item that does not meet it is not done, and is not shown for acceptance.
 >
-> **Technical (IT + Security):** Write a test strategy covering unit, integration, system, UAT, performance, accessibility and security testing (SAST/DAST, vulnerability scans, penetration test), plus the entry and exit criteria for each.
+> **Technical (IT + Security):** Write a test strategy covering unit, integration, system, UAT, performance, accessibility and security testing (SAST/DAST, vulnerability scans, penetration test), plus the entry and exit criteria for each. If your organization uses the NIST Cybersecurity Framework, the CSF 2.0 table in this step shows which of its outcomes the Technical steps support. It is a starting point for discussion with your security team, not evidence of compliance.
 
 **Done when:** Definition of Done agreed and logged as a decision; Acceptors named for features and releases; Acceptance Log set up; Test strategy approved (Technical track)
+
+**Where the Technical steps support NIST CSF 2.0 (Technical track)**
+
+| Steps | What you do | CSF 2.0 outcomes |
+|---|---|---|
+| 2.1 | Find the legal, regulatory and contract requirements | GV.OC-03 |
+| 2.5, 2.6 | Name who owns and who accepts each security risk | GV.RR-02 |
+| 2.6 | Threat model; score and respond to security risks | ID.RA-03, ID.RA-04, ID.RA-05, ID.RA-06 |
+| 2.8, 3.3 | Secure development checks, scans and penetration test | PR.PS-06, ID.RA-01, ID.IM-02 |
+| 2.9, 3.6 | Security terms in contracts; assess and monitor vendors | GV.SC-05, GV.SC-06, GV.SC-07 |
+| 3.1 | Least-privilege access and security training | PR.AA-05, PR.AT-01, PR.AT-02 |
+| 4.2 | Assess, approve and record production changes | ID.RA-07 |
+| Every release | Go-live checklist (T22): logs, backups, monitoring, incident plan | PR.PS-04, PR.DS-11, DE.CM-09, ID.IM-04 |
+| 5.2 | End vendor access; return or destroy data | GV.SC-10 |
 
 ### 2.9 Plan sourcing and procurement
 
@@ -701,7 +739,7 @@ Planning turns the charter into a plan the team can start sprinting from: the pr
 
 1. Cross-check: every sprint in the release plan is funded (budget) and staffed (RACI and resource commitments), and the top of the backlog is ready for the first sprint.
 2. Confirm the risk reserves cover the top risks.
-3. Present the three limits, the product goal, the release plan and the team to the sponsor or steering committee. The question for the gate: are we ready to start sprinting?
+3. Present the three limits, the product goal, the release plan and the team to the sponsor or steering committee. The question for the gate: are we ready to start sprinting? Before you share the workbook, check the Stakeholders and Environment tabs for anything sensitive.
 4. Freeze the three limits. From now on, a change to a limit goes through change control (Step 4.2); the backlog stays the Product Owner’s to change.
 
 > **Agile:** The detailed backlog is not approved at the gate. It keeps changing inside the limits.
@@ -788,7 +826,7 @@ Executing is where most of the time and money goes. The PM’s job shifts from p
 
 > **Agile:** There is no weekly % complete on the Agile track. Progress is the work that meets the Definition of Done, shown in the Sprint Log and the burn-up. Appendix B has the details.
 >
-> **Technical (IT + Security):** Use pull requests with peer review, automated builds and tests, and track technical debt explicitly as backlog items.
+> **Technical (IT + Security):** Use pull requests with peer review, automated builds and tests, and track technical debt explicitly as backlog items. Before every production release, including a pilot or MVP, complete the go-live readiness checklist (T22) and get CAB approval, with a tested rollback plan.
 
 **Done when:** Sprint cycle running; Sprint Log updated after every sprint; Blockers resolved or escalated
 
@@ -885,7 +923,7 @@ Executing is where most of the time and money goes. The PM’s job shifts from p
 **How to do it**
 
 1. Review the Red and Amber items at every sprint review.
-2. When a risk occurs, change its type to Issue and start the planned response.
+2. When a risk occurs, close it, add an Issue row that names it (for example “was R-003”) and start the planned response. Give it a new ID, and leave the risk’s own row and ID as they are, so its history stays.
 3. Escalate any issue the team can’t resolve within its authority: state the problem, its impact, the options, your recommendation and the decision needed by when.
 4. Close items when they are resolved and note what worked.
 
@@ -1067,7 +1105,7 @@ Monitoring & Controlling runs alongside Executing from the first sprint until cl
 
 **How to do it**
 
-1. After every sprint review: Sprint Log updated, actuals entered, RAID log reviewed.
+1. After every sprint review: Sprint Log updated, RAID log reviewed. Every month: actuals entered from finance, and the forecast to complete updated (T09).
 2. Check the Dashboard: sprints left at current velocity, the forecast finish against the end date, scope done, spend against the sprints delivered, and open Red risks.
 3. Read the burn-up. If the scope line rises faster than the work completed, raise it with the Product Owner.
 4. Agree an action when the forecast finish comes within the margin set in Setup, or spend runs ahead of the sprints delivered. The Product Owner adjusts the scope first; a change to a limit goes to Step 4.2.
@@ -1211,10 +1249,10 @@ Monitoring & Controlling runs alongside Executing from the first sprint until cl
 
 **How to do it**
 
-1. After each sprint review, update the workbook, then copy the Dashboard numbers into the status report.
+1. After each sprint review, update the workbook, then copy the Dashboard numbers into the status report. Use the latest monthly actuals, and set Forecast to complete in the Budget tab: the cost of one sprint times the sprints left.
 2. Lead with the sprint result, the burn-up and the forecast against the end date and the budget.
-3. Set the RAG from the forecast. Schedule: Green when the forecast finish is before the end date with room to spare; Amber when it is within the margin set in Setup; Red when it is after the end date. Overall health is the worst of schedule, budget and risk.
-4. Put decisions and help needed at the top.
+3. Set the RAG from the forecast. Schedule: Green when the forecast finish is before the end date with room to spare; Amber when it is within the margin set in Setup; Red when it is after the end date. An open release or milestone after the end date is also Red. Until a sprint is planned or recorded, the budget is entered and the RAID log has its first item, the Dashboard says Not rated. If it says Check rows, some entries can’t be used yet: the note at the top names the tab and the fix. Overall health is the worst of schedule, budget and risk.
+4. Put decisions and help needed at the top. On the workbook’s Status Report tab, that means the Summary box.
 5. Escalate using the format: issue, impact, options, recommendation, decision needed by.
 6. If the project is off track, use Appendix E (Recovery plays by cause) to choose a first response before you escalate.
 
@@ -1366,7 +1404,7 @@ Closing makes sure all the work is finished and accepted, the solution is handed
 
 > **Agile:** Show the value delivered in increments over the life of the project, not only at the end.
 >
-> **Technical (IT + Security):** Include final architecture, security posture (residual risks accepted), operational metrics since go-live and the technical debt handed over.
+> **Technical (IT + Security):** Include final architecture, security posture (residual risks, and who accepted each one), operational metrics since go-live and the technical debt handed over.
 
 **Done when:** Report approved by the sponsor; Benefit measurement plan handed to the business owner
 
@@ -1440,6 +1478,7 @@ Lists everyone affected by or able to affect the project, and plans how to engag
 3. Set Current vs Desired engagement (Unaware, Resistant, Neutral, Supportive, Leading).
 4. Write one concrete engagement action for every gap between current and desired.
 5. Review monthly. People change roles and their attitudes change.
+6. Engagement ratings can be sensitive. If others can open the workbook, keep them in the separate T03 file, in a restricted folder. Hiding or protecting a sheet does not stop people reading it.
 
 Used in steps: 1.3, 2.7, 4.3
 
@@ -1474,7 +1513,7 @@ Used in steps: 1.6, 3.1
 Captures what the solution must do and how well, as requirements with priority, acceptance criteria, an approver and an acceptor, grouped into features and linked to the backlog items that deliver them.
 
 1. Write each requirement as a user story (‘As a [type of user], I need [capability] so that [benefit]’) or as a ‘shall’ statement. The story states the value the requirement promises. The work that builds it is tracked separately, as backlog items in the Backlog (T25).
-2. Prioritize with MoSCoW (Must, Should, Could, Won’t this time).
+2. Prioritize with MoSCoW (Must, Should, Could, Won’t this time). If a requirement is dropped later, change its priority to Won’t and keep the row.
 3. Every Must needs testable acceptance criteria and a named approver before it is built.
 4. Name one approver and one acceptor for each requirement. The approver approves it before it is built. The acceptor is accountable for accepting it as delivered, and is often the same person.
 5. The register works out a delivery status for you: Not started, In backlog, In Sprint N, the count of linked items accepted (for example 2 of 3), Ready for acceptance and Accepted. If the requirement’s acceptor accepted all of its items, or accepted the requirement or its feature, it becomes Accepted by itself. A requirement with no backlog items shows “No backlog items”: add one, so it can be accepted at a sprint review.
@@ -1503,7 +1542,7 @@ Lays out the sprints between the start and end dates, with the releases, milesto
 2. For a sprint, enter the start date; the end date is calculated from the sprint length in Setup unless you type one.
 3. Name the release each sprint feeds.
 4. Place milestones and fixed events (gates, deadlines, CAB dates) at sprint ends where you can.
-5. Keep the status current: Planned, In progress, Done or Cancelled. The end date from Setup is marked on the Gantt.
+5. Keep the status current: Planned, In progress, Done or Canceled. The end date from Setup is marked on the Gantt.
 
 Used in steps: 2.3, 3.2, 4.1
 
@@ -1514,7 +1553,7 @@ Builds the cost estimate and tracks planned vs actual spend by category.
 
 1. Estimate bottom-up: labor (hours × rate) and non-labor items.
 2. Add a contingency reserve sized to the risk (typically 5–15%) and show it on its own line.
-3. Enter actuals monthly from the finance system. Variance and percent spent are calculated for you.
+3. Every month, enter actuals from finance and update Forecast to complete (0 when nothing is left to spend).
 4. Investigate any line more than 10% over its plan.
 5. On the Agile track, cost the team per sprint (for example “5 sprints at $18,000”) and add the fixed costs. The approved total is a limit: moving it needs a change request (T24).
 
@@ -1539,10 +1578,10 @@ Used in steps: 1.5, 2.5, 3.1
 ### T11 RAID Log (Risks, Assumptions, Issues, Dependencies) (.xlsx)
 One register for everything that could, or already does, get in the way of delivery.
 
-1. A risk is something that might happen. An issue is something that has happened. Move risks to issues when they occur.
-2. Score Probability and Impact 1–5. The score (P×I) and RAG rating are calculated for you.
-3. Every Red or Amber item needs an owner, a response (avoid, mitigate, transfer, accept) and a due date.
-4. Review the top 10 items at every sprint review and close out stale entries.
+1. A risk is something that might happen. An issue is something that has happened. When a risk occurs, close it and add an issue row that names it. Leave the risk’s own row and ID as they are, so its history stays.
+2. Type the next free ID (R-001, A-001, I-001, D-001) and never reuse one. Score Probability and Impact 1–5. The score (P×I) and RAG rating are calculated for you.
+3. Until an open risk or issue has both scores, the Dashboard says Check rows. Every Red or Amber item needs an owner, a response (avoid, mitigate, transfer, accept) and a due date.
+4. Review the Red and Amber items at every sprint review and the full list every month (Step 4.3), and close out stale entries.
 
 Used in steps: 2.6, 3.3, 3.5, 4.3
 
@@ -1578,7 +1617,7 @@ Describes the capacity a vendor provides, the outcomes expected, how work is acc
 1. Contract for capacity and outcomes: a team for a number of sprints at a price per sprint.
 2. Accept work at sprint reviews against the Definition of Done, and pay against the sprints delivered.
 3. Require the vendor’s people in the sprint events, and name any third-party access needed, with a needed-by date.
-4. Include requirements for security, data handling and confidentiality.
+4. Include requirements for security, data handling and confidentiality. Say who owns the work produced, hold subcontractors to the same terms, and agree how the contract can end early.
 5. Have Procurement and Legal review it before it goes to vendors.
 
 Used in steps: 2.9, 3.6
@@ -1586,7 +1625,7 @@ Used in steps: 2.9, 3.6
 [Open the template file](../02-Templates/T14-Statement-of-Work-SOW-Agile.docx)
 
 ### T15 Status Report (.docx)
-A one-page update after each sprint: overall RAG, the sprint result, the forecast, top risks and decisions needed.
+A short update after each sprint: overall RAG, the sprint result, the forecast, top risks and decisions needed.
 
 1. Lead with the sprint result, the burn-up and the forecast against the end date and the budget.
 2. Set the overall RAG as the Dashboard does: the worst of schedule, budget and risk.
@@ -1627,7 +1666,7 @@ A standard agenda and minutes format that turns meetings into decisions and acti
 
 1. Send the agenda at least 24 hours ahead with the desired outcome of each item.
 2. Record decisions, actions (owner and date) and new risks. Skip the play-by-play.
-3. Send the minutes within 24 hours and move the actions into the workbook.
+3. Send the minutes within 24 hours. Track the actions in the minutes until they are done; copy new risks and issues into the RAID log.
 
 Used in steps: 1.6, 3.2, 3.4
 
@@ -1651,7 +1690,7 @@ Summarizes what was delivered, results against the product goal and the three li
 1. Compare the results with the product goal and the three limits.
 2. Show what each release delivered, and what was deferred and why.
 3. Report benefits against the success criteria in the charter, with data.
-4. List open items and who now owns them.
+4. List open items and who now owns them. On the Technical track, also list the residual risks and who accepted each one.
 5. Use the impact section (executive summary, results, what worked, next steps) as the sponsor briefing.
 
 Used in steps: 5.4, 5.5
@@ -1674,9 +1713,9 @@ Used in steps: 3.6, 3.9, 4.4, 5.1
 ### T22 Go-Live Readiness & Security Checklist (.xlsx)
 Technical track: confirms that release, security, data, rollback and support criteria are met before production changes.
 
-1. Start the checklist at least two weeks before the planned go-live.
+1. Complete a checklist before every production release, including a pilot or MVP. Start it at least two weeks ahead.
 2. Each item needs an owner, a status and evidence (a link or document).
-3. Any ‘No’ on a critical item blocks go-live unless the sponsor and Security Lead record an exception.
+3. Any ‘No’ on a critical item blocks go-live unless an exception is recorded: the reason, the names of the sponsor and the Security Lead, and an expiry date. A critical item marked N/A needs a reason.
 4. Attach the completed checklist to the CAB request.
 
 Used in steps: 3.9, 5.1
@@ -1689,7 +1728,7 @@ Records every acceptance decision during the project, for backlog items, require
 1. One row per decision. The PM keeps the log; the acceptor decides. Levels: Item (shown at a sprint review), Requirement (the named acceptor’s decision on the whole requirement, when someone else accepted some of its items), Feature (a decision on a whole feature, where someone is named for it) and Release.
 2. For an item, record its ID, title, requirement and sprint. For a feature or a release, record its ID (F-01, REL-1). For a requirement, record its ID.
 3. Record the date and the evidence (test result, demo, inspection, document review).
-4. Record the decision (Accepted or Rejected), who accepted it and the date. An item with unmet conditions is not accepted: record it as Rejected, with the work still needed. A rejected item returns to the Backlog, and the next decision on it is a new row.
+4. Record the decision (Accepted or Rejected), who accepted it and the date. An item with unmet conditions is not accepted: record it as Rejected, with the work still needed. A rejected item returns to the Backlog, and the next decision on it is a new row with its own date. The latest decision counts.
 5. At each release that hands over, and at the end, use the log to complete the Acceptance & Transition Sign-off (T21).
 
 Used in steps: 2.8, 3.9, 4.4
@@ -1697,13 +1736,13 @@ Used in steps: 2.8, 3.9, 4.4
 [Open the template file](../02-Templates/T23-Acceptance-Log-Agile.xlsx)
 
 ### T24 Change Request Form (.docx)
-A one-page form for a change that moves one of the three limits, or costs more than the Agile PM may approve: its impact, the recommendation and the approval.
+A short form for a change that moves one of the three limits, or costs more than the Agile PM may approve: its impact, the recommendation and the approval.
 
 1. Anyone can raise a change. Describe the change, why it is needed and what happens if it is not made.
 2. Tick why a request is needed: a limit moves, or the cost is above the Agile PM’s authority.
 3. The PM completes the impact analysis for the end date, budget, out-of-scope boundary, team capacity, forecast, risk and quality.
 4. Recommend approve, reject or defer, and submit the form to the approver or change board named in the charter. The form must say who it is submitted to.
-5. Record the decision and the date. If approved, update the limits, tell the affected stakeholders and add a row to the Change Log (T16).
+5. Add a row to the Change Log (T16) when the request is raised. Record the decision and the date in both. If approved, update the limits and tell the affected stakeholders.
 6. Technical track: if production is affected, attach the rollback plan and the risk rating for the CAB, which approves separately.
 
 Used in steps: 4.2
@@ -1715,7 +1754,7 @@ Lists the open work to be built in sprints, ranked and sized, with each item lin
 
 1. Break each requirement (T06) down into the work that delivers it: a feature, task, fix, spike (a short, time-boxed investigation) or technical debt item. Link every item to its requirement. An item such as a bug fix may have no new requirement. The requirement says what is promised; the item says how it will be built.
 2. Rank the items. The Product Owner owns the order and can re-rank at any time. The top of the list is detailed and ready; the bottom can stay rough.
-3. Give each item a size in the team’s own unit.
+3. Give each item a size in the team’s own unit. Use numbers if you want the totals to add up.
 4. At sprint planning, pull the items for the next sprint into the Sprint Backlog (T26). Items that are not finished, or that are rejected at the sprint review, return here and are ranked again.
 5. An accepted item leaves the Backlog. Its record is the Acceptance Log (T23).
 
@@ -1724,7 +1763,7 @@ Used in steps: 2.1, 3.2, 3.8
 [Open the template file](../02-Templates/T25-Backlog.xlsx)
 
 ### T26 Sprint Backlog (.xlsx)
-Lists the backlog items the team commits to in the current sprint, with owners and progress. It is rebuilt from an empty sheet at every sprint planning session and holds nothing needed later.
+Lists the backlog items the team selected for the current sprint, with owners and progress. It is rebuilt from an empty sheet at every sprint planning session and holds nothing needed later.
 
 1. At sprint planning, clear the sheet. Write the sprint number and the one-sentence sprint goal.
 2. Pull items from the Backlog (T25) in rank order until the sprint is full, planning to 60 to 80% of the team’s available time.
@@ -1757,6 +1796,7 @@ Keeps the PM looking up from the project to the wider environment in which it is
 3. Note why it matters to the value the project is meant to deliver, so that you stay aware of it.
 4. Keep it light. An entry needs no project resources to watch, and it does not belong in the RAID log unless it becomes a risk. Risks are managed through the risk process, not here.
 5. Review the log every two weeks and close entries that no longer matter.
+6. If an insight is confidential, keep it in the separate T28 file, in a restricted folder, not in the shared workbook.
 
 Used in steps: 1.3, 4.3
 
@@ -1768,12 +1808,12 @@ On the Agile track the whole project runs in sprints, inside its three limits: t
 
 ### B.1 The sprint cycle
 
-A sprint is a fixed-length period, usually two to four weeks (Project Beacon uses two), in which the team turns the highest-priority backlog items into finished, usable work. The fixed length gives the team a rhythm, and it gives you a dependable unit for release planning and the forecast. Five regular events keep the cycle running. The time limits below grow with sprint length: the first figure is for a two-week sprint and the second for a four-week sprint. For a three-week sprint, use the middle.
+A sprint is a fixed-length period of one month or less, most often two weeks (Project Beacon uses two), in which the team turns the highest-priority backlog items into finished, usable work. The fixed length gives the team a rhythm, and it gives you a dependable unit for release planning and the forecast. Four regular meetings and one ongoing activity, backlog refinement, keep the cycle running. The time limits below grow with sprint length: the first figure is for a two-week sprint and the second for a four-week sprint. For a three-week sprint, use the middle.
 
 1. Sprint planning. The Product Owner brings the top-priority items. The team decides how much it can finish and agrees a sprint goal: one sentence on why this sprint matters. Output: the sprint goal and the sprint backlog (T26). Time limit: 4 hours (two-week sprint), 8 hours (four-week sprint).
 2. Daily scrum (daily stand-up). A 15-minute check where the team compares progress with the sprint goal and names blockers. It is for the team, not a status report to the Agile PM.
 3. Backlog refinement. Ongoing work in which the Product Owner and team clarify, split and size upcoming items so they are ready for planning. Common guidance is to keep it to roughly a tenth of team capacity.
-4. Sprint review. At the end of the sprint the team shows working results to the Product Owner and stakeholders. The Product Owner accepts or rejects each item that meets the Definition of Done, against its acceptance criteria, and records the decision in the Acceptance Log (T23). Unfinished and rejected items return to the backlog, and feedback goes into it. It doubles as your stakeholder demo and a checkpoint for the forecast. Afterwards, record the sprint’s result in the Sprint Log (T27). Time limit: 2 hours (two-week sprint), 4 hours (four-week sprint).
+4. Sprint review. At the end of the sprint the team shows working results to the Product Owner and stakeholders. The Product Owner accepts or rejects each item that meets the Definition of Done, against its acceptance criteria, and the PM records the decision in the Acceptance Log (T23). Unfinished and rejected items return to the backlog, and feedback goes into it. It doubles as your stakeholder demo and a checkpoint for the forecast. Afterwards, record the sprint’s result in the Sprint Log (T27). Time limit: 2 hours (two-week sprint), 4 hours (four-week sprint).
 5. Sprint retrospective. The team looks at how it worked, picks one or two changes to try next sprint, and records any lessons for the Lessons Learned Register (T19). Time limit: 1.5 hours (two-week sprint), 3 hours (four-week sprint).
 
 ### B.2 Who does what
@@ -1851,7 +1891,7 @@ Watch for these common problems.
 
 This is the same project as the Hybrid example, retold as if it had run on the Agile track. Neither version is the right one: they show the same work under two approaches.
 
-Sprint 2 (February 23 to March 6, 2026) delivered shift booking. Its goal, in one sentence: “A volunteer can see open shifts and book or cancel one.” The sprint backlog held the items for R-02 (book and cancel) and R-03 (recurring shifts with capacity limits), and the password reset item carried over from Sprint 1. Late in the sprint the work was about 80% complete, and the sprint review moved from March 6 to March 10. The same sprint carried the spike to test the CRM’s API limits (risk R-002). In that week’s status report, Marcus Lee, the Agile Project Manager, reported the forecast: at an average velocity of 27 points, the 89 points remaining needed four more sprints, finishing about May 1, ahead of the June 1 go-live and inside the June 26 grant deadline. He linked the sprint evidence to that forecast, rather than reporting task activity.
+Sprint 2 (February 23 to March 6, 2026) delivered shift booking. Its goal, in one sentence: “A volunteer can see open shifts and book or cancel one.” The sprint backlog held the items for R-02 (book and cancel) and R-03 (recurring shifts with capacity limits), and the password reset item carried over from Sprint 1. The sprint ended on March 6 with every item finished, and the review was held on March 10, the first day the stakeholders could all attend. Moving the review did not lengthen the sprint: only work finished by March 6 counted, and Sprint 3 started on March 9 as planned. The same sprint carried the spike to test the CRM’s API limits (risk R-002). In the status report after the review, Marcus Lee, the Agile Project Manager, reported the forecast: at an average velocity of 27 points, the 89 points remaining needed four more sprints, finishing about May 1, ahead of the June 1 go-live and inside the June 26 grant deadline. He linked the sprint evidence to that forecast, rather than reporting task activity.
 
 ### B.8 Where to learn more
 
@@ -1865,7 +1905,7 @@ These sources are also listed in Appendix D.
 
 ## Appendix C. Glossary
 
-Short definitions in plain words, listed alphabetically. Each term appears in the playbook, the templates, the example workbook or Appendix B.
+Short definitions in plain words, listed alphabetically. Each term appears in the playbook, the templates, the example workbook or Appendix B. Some belong to one track: critical path, float, WBS and earned value, for example, are used on the Hybrid track only.
 
 - **Acceptance criteria.** The specific conditions an item must meet before the person accepting it agrees it is done.
 - **Acceptance Log.** A running record of every acceptance decision for backlog items, deliverables and requirements: the evidence, who accepted or approved it, the date, the sprint for an item, and the decision (Accepted or Rejected).
@@ -1882,6 +1922,7 @@ Short definitions in plain words, listed alphabetically. Each term appears in th
 - **CCB (Change Control Board).** The group that approves changes to a project’s baseline.
 - **Change request.** A formal proposal to change the scope, schedule or budget, with its impact analysis and a decision.
 - **Charter.** The document that authorizes the project and gives the PM authority to use resources.
+- **CI/CD (continuous integration and continuous delivery).** Building, testing and preparing every code change for release automatically, so problems show up early.
 - **Contingency reserve.** Money or time set aside for identified risks. Draw on it only through the agreed process.
 - **CPI (Cost Performance Index).** Earned value divided by actual cost. Below 1.0 means the work is costing more than planned; above 1.0 means less.
 - **Critical path.** The longest chain of dependent tasks. A delay to any task on it delays the finish date.
@@ -1910,6 +1951,7 @@ Short definitions in plain words, listed alphabetically. Each term appears in th
 - **MVP (minimum viable product).** The smallest version of a product that real users can use and give feedback on.
 - **OKR (objectives and key results).** A goal-setting method that pairs an ambition with measurable results.
 - **Out-of-scope statement.** What the project will not include, however the backlog changes. One of the three limits on the Agile track.
+- **PII (personally identifiable information).** Information that identifies a person, such as a name with an address or an account number.
 - **PMO (project management office).** A group that sets project standards, supports project managers and often tracks the portfolio.
 - **Product goal.** The future state of the product that the backlog serves. The Product Owner is accountable for it.
 - **Product Owner.** The person who owns the backlog, decides its order and accepts or rejects finished work.
@@ -1919,19 +1961,22 @@ Short definitions in plain words, listed alphabetically. Each term appears in th
 - **Release.** A set of finished work made available to users.
 - **Release plan.** The sprints between the start and end dates, with the releases, milestones and fixed events.
 - **Requirement.** A specification of what the solution must do or achieve, with acceptance criteria and a named approver. Its user story describes the value it promises; backlog items are the work that delivers it.
+- **Residual risk.** The risk that is left after the controls are in place. The business or system owner decides whether to accept it.
 - **Retrospective.** A team meeting to review how the work went and agree improvements.
 - **Risk.** An uncertain event that, if it happens, affects the project. Score it by probability and impact.
 - **Rolling-wave planning.** Planning near-term work in detail and later work at a higher level, adding detail as it gets closer.
 - **RPO (recovery point objective).** How much recent data, measured in time, an organization can afford to lose after an outage.
 - **RTO (recovery time objective).** How long a service can be down before the harm becomes unacceptable.
+- **Runbook.** Step-by-step instructions for operating a system or handling a known problem, written for the people who support it.
 - **SAST (static application security testing).** Analyzing source code for security weaknesses without running it.
 - **Scope creep.** Growth in what the project must deliver without matching changes to time, budget or approval.
-- **Scrum Master.** The person who coaches a team in its way of working and removes blockers.
+- **Scrum Master.** The person who coaches a team in its way of working and helps remove blockers.
 - **SLA (service level agreement).** A written commitment to a level of service, such as response times.
+- **SME (subject matter expert).** A person with deep knowledge of one area, whom the team consults on requirements, estimates or risks.
 - **SOW (statement of work).** The document describing what a vendor will do, by when, to what standard and for what payment.
 - **SPI (Schedule Performance Index).** Earned value divided by planned value. Below 1.0 means behind schedule.
 - **Sprint.** A fixed-length period in which a team completes a chosen set of backlog items.
-- **Sprint backlog.** The backlog items the team commits to finish in one sprint, chosen at sprint planning. It is rebuilt from empty for each sprint.
+- **Sprint backlog.** The sprint goal and the backlog items the team selects for one sprint, chosen at sprint planning. The team commits to the goal; the items can change as it learns. It is rebuilt from empty for each sprint.
 - **Sprint goal.** One sentence that states the purpose of a sprint.
 - **Sprint Log.** A record of each sprint’s goal, plan and result, including sprints that deliver nothing: work planned and completed, velocity, carry-over items and the retrospective headline.
 - **SSO (single sign-on).** One login that gives access to several systems.
@@ -1972,6 +2017,8 @@ These works were consulted for ideas, coverage and background. No affiliation wi
 17. Wake, B. (2003). INVEST in Good Stories, and SMART Tasks. Background for writing backlog items in Appendix B. https://xp123.com/invest-in-good-stories-and-smart-tasks/
 18. Project Management Institute and Agile Alliance (2017). Agile Practice Guide. Background for the Hybrid and Agile tracks.
 19. Beck, K. et al. (2001). Manifesto for Agile Software Development. https://agilemanifesto.org
+20. National Institute of Standards and Technology (2024). The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29. Outcome codes referenced in Step 2.8 and T22 (Technical track). https://doi.org/10.6028/NIST.CSWP.29
+21. National Institute of Standards and Technology (2018). Risk Management Framework, SP 800-37 Rev. 2. Background for who may accept a security risk, in Step 2.6. https://doi.org/10.6028/NIST.SP.800-37r2
 
 ## Appendix E. Recovery plays by cause
 
@@ -2029,7 +2076,7 @@ Earned value is not used on the Agile track. The cost to finish is the cost of o
 ### E.8 Quality or security failures
 
 - Signs: defects or critical vulnerabilities are rising; tests fail late; items marked done do not meet the Definition of Done.
-- First response: stop starting new work until the cause is understood. Fix and re-test, and check that the Definition of Done is being applied. Do not go live with a critical No on the readiness checklist unless the sponsor and the Security Lead record an exception.
+- First response: stop starting new work until the cause is understood. Fix and re-test, and check that the Definition of Done is being applied. Do not go live with a critical No on the readiness checklist unless a complete exception is recorded, with the names of the sponsor and the Security Lead and an expiry date.
 - Where to look: Steps 3.3 and 4.4, and the go-live checklist (T22).
 
 ### E.9 A vendor slipping
@@ -2064,7 +2111,7 @@ For commercial licensing, contact the author.
 
 **Find me online:** [LinkedIn](https://www.linkedin.com/in/jamespearson1562) · [GitHub](https://github.com/james-s-pearson) · [Portfolio repository](https://github.com/james-s-pearson/Cybersecurity-Portfolio)
 
-**How this was made.** Written and assembled by James Pearson with help from an AI assistant (Anthropic’s Claude). The AI drafted much of the text. I defined the scope and structure, chose what to include, reviewed and edited the content, and tested the templates and workbook. This project is independent and is not affiliated with or endorsed by Anthropic.
+**How this was made.** I’m a certified project manager (PMP, Certified ScrumMaster), and I designed this around how I run projects. I defined the scope and structure, chose what to include, and made the final decisions on content and wording. I had an AI assistant (Anthropic’s Claude) draft the text and build the templates, workbooks and web book. I reviewed and edited the content, and tested the templates and workbook. For version 1.0, I had the AI do most of the testing: a full read-through, two complete simulated projects (one on each track), formula tests and source checks. Feedback from other project managers is welcome. This project is independent and is not affiliated with or endorsed by Anthropic.
 
 **No warranty.** This playbook, its templates and the workbook are a starting point, provided as is and without warranty of any kind. They are not legal, financial, security or professional advice. Check requirements with your own organization before relying on them, especially the Go-Live Readiness & Security Checklist (T22).
 
