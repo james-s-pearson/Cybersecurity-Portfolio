@@ -35,17 +35,17 @@ attempt, my corrected code, and notes on what was wrong and what I learned.
 ## Putting it into practice: a clean VM for bug hunting
 
 Python and a good environment only matter if I can point them at real problems.
-Bug hunting is how I plan to do that: investigating real-world software bugs,
-within each program's published scope and rules. Before touching any real
+Bug hunting is how I am starting to do that: investigating real-world software
+bugs, within each program's published scope and rules. Before touching any real
 target I wanted a separate, tidy place to work from, so that my practice-lab
 habits never mix with real-world work. I turned a Kali Linux VM into a clean,
 snapshotted hunting machine, set up Burp Suite and a dedicated browser profile,
 and kept my notes outside the VM and outside any git repository.
 
 An AI assistant (Claude Code) guided the setup and drafted the guide from the
-real session; I ran the steps, reviewed the text and approved it. I then
-re-tested the commands on a fresh Kali image, which turned up three corrections
-that are now in the guide.
+real session; I ran the steps on my own VM, reviewed the text and approved it. I
+then had the assistant re-test the commands on a fresh Kali image, which turned
+up three corrections that are now in the guide.
 
 The guide is here:
 [clean-hunting-vm](clean-hunting-vm/clean-hunting-vm-guide.md), with a blank
@@ -68,5 +68,5 @@ The exercises build the habits that security scripts depend on: validating
 input before using it, handling errors without crashing, reading structured
 data, and calling web APIs with timeouts and retries. My
 [security projects](../projects/) build on the same habits. The bug hunting VM
-is where I plan to apply them to real software, always within each program's
-published scope and rules.
+is where I am starting to apply them to real software, always within each
+program's published scope and rules.

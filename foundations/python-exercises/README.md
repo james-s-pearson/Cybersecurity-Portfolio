@@ -26,7 +26,7 @@ Reading the notes first makes the code easier to follow.
 
 ## All thirteen
 
-1. **Ex01, kilometres to miles:** input validation with `try` and `except`,
+1. **Ex01, kilometers to miles:** input validation with `try` and `except`,
    and f-string formatting.
 2. **Ex02, initials:** a function that asks until the input is valid, and an
    optional middle name with a confirmation step.

@@ -67,12 +67,12 @@ Before first boot, in the clone's settings:
 
   ![Network Adapter: Share with my Mac](images/18-fusion-network-adapter.png)
 - Turn off **shared folders**. In Settings, **Sharing**, leave **Enable Shared
-  Folders** unticked.
+  Folders** unchecked.
 
   ![Shared folders are off](images/19-fusion-sharing.png)
 - Turn off drag-and-drop. Keep clipboard sharing off while you test live
   targets (it works in both directions). In Settings, **Isolation**, leave both
-  boxes unticked.
+  boxes unchecked.
 
   ![Drag and drop, and copy and paste, are off](images/20-fusion-isolation.png)
 
@@ -81,7 +81,7 @@ never needed a standing file channel.
 
 ## Step 3: Clean the clone
 
-Do this inside the clone only. Think of it as moving out of a flat.
+Do this inside the clone only. Think of it as moving out of an apartment.
 
 ### Update first
 
@@ -220,13 +220,13 @@ Burp Suite sits between your browser and a site, so you can see every request.
 
    ![Burp's proxy listener on 127.0.0.1:8080](images/09-burp-listener.png)
 3. In the `Hunt` profile, set **Manual proxy configuration** to `127.0.0.1`,
-   port `8080`, and tick the box to use it for HTTPS as well. In Firefox,
+   port `8080`, and check the box to use it for HTTPS as well. In Firefox,
    search Settings for "proxy" and open **Settings...** under Network Settings.
 
    ![Firefox's proxy settings pointing at Burp](images/10-firefox-proxy.png)
 4. With Burp running, visit `http://burpsuite` in that browser and download the
    CA certificate. In Firefox, import it under Settings, Privacy & Security,
-   Certificates, View Certificates, Authorities. Tick **Trust this CA to
+   Certificates, View Certificates, Authorities. Check **Trust this CA to
    identify websites**. Do this in the hunting profile only. (In my test VM I
    imported it from the command line with `certutil` instead, which has the
    same effect.) Then browse to a harmless public page such as
@@ -240,7 +240,7 @@ Burp Suite sits between your browser and a site, so you can see every request.
 
    ![Adding a scope prefix, and Burp's prompt](images/12-burp-scope-added.png)
 
-   Then, in Proxy, HTTP history, open the filter and tick **Show only in-scope
+   Then, in Proxy, HTTP history, open the filter and check **Show only in-scope
    items**.
 
    ![The HTTP history filter](images/13-burp-history-filter.png)

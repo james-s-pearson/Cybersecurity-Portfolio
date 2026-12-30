@@ -1,10 +1,10 @@
 # Cybersecurity Portfolio
 
-Original projects and learning work that apply project management, Python and
-hands-on testing to everyday security work: running security projects, tracking
-controls, managing risk and prioritizing vulnerabilities. They are built in
-stages, using safe sample data or my own systems, and documented with notes on
-what went wrong and what I learned.
+Original projects that apply project management, Python and hands-on testing to
+everyday security work: running security projects, tracking controls, managing
+risk and prioritizing vulnerabilities. They are built in stages, using safe
+sample data or my own systems, and documented with notes on what went wrong and
+what I learned.
 
 ## About me
 
@@ -72,7 +72,7 @@ I build hands-on security skills on TryHackMe. Figures as of December 15, 2026.
 The links go to the work that shows each skill.
 
 - **Vulnerability assessment and remediation:**
-  [rated findings, fixes and a rescan](projects/home-attack-surface-monitoring/FINDINGS.md),
+  [rated findings, fixes and a rescan](projects/home-attack-surface-monitoring/FINDINGS.md#register),
   under [rules of engagement](projects/home-attack-surface-monitoring/RULES_OF_ENGAGEMENT.md)
   adapted from NIST SP 800-115
 - **Security controls and hardening:**
@@ -80,7 +80,7 @@ The links go to the work that shows each skill.
   showing what was fixed, already in place or accepted
 - **Risk management and reporting:**
   [scoring, KRIs and a treatment policy](projects/risk-register-kri-report/README.md#kris-and-thresholds),
-  with [the decisions behind them](projects/risk-register-kri-report/NOTES.md)
+  with [the decisions behind them](projects/risk-register-kri-report/NOTES.md#decisions-i-made)
 - **Vendor risk:**
   [an assessment methodology](projects/third-party-security-posture-assessor/METHODOLOGY.md)
   covering SPF, DMARC, TLS and HSTS, with its limits and sources
@@ -91,7 +91,7 @@ The links go to the work that shows each skill.
   that flags indicators of compromise, CVE and MITRE ATT&CK IDs, leaked secrets
   and hidden instructions aimed at AI tools
 - **Directing AI-generated work:**
-  [requirements, testing and release checks](released-software/neon-alley-theme/neon-alley-theme-writeup.md#directing-ai-generated-work)
+  [requirements, testing and release checks](released-software/neon-alley-theme/neon-alley-theme-writeup.md#at-a-glance)
 - **Project management:**
   [a playbook and 45 templates](project-manager-in-a-box/), including change
   control, RAID logs and a go-live security checklist
